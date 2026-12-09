@@ -1,0 +1,1689 @@
+# Translation of Plugins - Sekisho – CSP Monitor and Manager - Stable (latest release) in Japanese
+# This file is distributed under the same license as the Plugins - Sekisho – CSP Monitor and Manager - Stable (latest release) package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Plugins - Sekisho – CSP Monitor and Manager - Stable (latest release)\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sekisho\n"
+"POT-Creation-Date: 2026-12-08T11:44:49+00:00\n"
+"PO-Revision-Date: 2026-12-08 08:15:29+0000\n"
+"Language: ja_JP\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: GlotPress/4.1.0\n"
+
+#. Plugin Name of the plugin
+#: sekisho.php:3
+msgid "Sekisho – CSP Monitor and Manager"
+msgstr "Sekisho – CSP Monitor and Manager"
+
+#. Description of the plugin
+#: sekisho.php:4
+msgid "Introduce a Content Security Policy without breaking your site: observe in Report-Only mode, receive and review violation reports on the site itself, keep every policy change as a revision, enforce in safe steps, and export the header for Apache or nginx."
+msgstr "サイトを壊さずに Content Security Policy を導入できます。Report-Only モードで観察し、違反レポートをサイト自身で受け取って確認し、ポリシーの変更をすべてリビジョンとして残し、安全な手順で強制に移り、Apache や nginx 用のヘッダーを書き出せます。"
+
+#. Author of the plugin
+#: sekisho.php:8
+msgid "mt8"
+msgstr "mt8"
+
+#. Author URI of the plugin
+#: sekisho.php:9
+msgid "https://github.com/mt8"
+msgstr "https://github.com/mt8"
+
+#: includes/admin/class-admin-page.php:58
+#: includes/admin/class-admin-page.php:71
+#: includes/admin/class-admin-page.php:141 includes/class-plugin.php:205
+msgid "Sekisho"
+msgstr "Sekisho"
+
+#. translators: %d: number of sources.
+#: includes/admin/class-admin-page.php:68
+#, php-format
+msgid "%d source to review"
+msgid_plural "%d sources to review"
+msgstr[0] "確認する読み込み元 %d件"
+
+#: includes/admin/class-admin-page.php:129
+msgid "Sorry, you are not allowed to access this page."
+msgstr "このページにアクセスする権限がありません。"
+
+#: includes/admin/class-admin-page.php:133
+msgid "Overview"
+msgstr "概要"
+
+#: includes/admin/class-admin-page.php:134
+#: includes/admin/class-admin-page.php:608
+msgid "Reports"
+msgstr "レポート"
+
+#: includes/admin/class-admin-page.php:135
+msgid "Policy"
+msgstr "ポリシー"
+
+#: includes/admin/class-admin-page.php:136
+#: includes/admin/class-admin-page.php:1029
+msgid "Export"
+msgstr "書き出し"
+
+#: includes/admin/class-admin-page.php:137
+msgid "Settings"
+msgstr "設定"
+
+#: includes/admin/class-admin-page.php:142
+msgid "Sekisho screens"
+msgstr "Sekisho の画面"
+
+#: includes/admin/class-admin-page.php:164
+msgid "SEKISHO_DISABLE is set in wp-config.php: no headers are sent and reports are not handled."
+msgstr "wp-config.php で SEKISHO_DISABLE が設定されています。ヘッダーは送らず、レポートも処理しません。"
+
+#: includes/admin/class-admin-page.php:167
+msgid "Settings saved."
+msgstr "設定を保存しました。"
+
+#: includes/admin/class-admin-page.php:170
+msgid "Server mode: Sekisho sends no header. The web server sends what you pasted from the Export screen; after every change, export again and run the self-check."
+msgstr "サーバーモード: Sekisho はヘッダーを送りません。「書き出し」画面から貼り付けた内容を Web サーバーが送ります。変更のたびに書き出し直し、セルフチェックを実行してください。"
+
+#: includes/admin/class-admin-page.php:173
+msgid "Report collection is paused: the reporting directives are left out of the headers and the endpoint drops every report."
+msgstr "レポートの収集を一時停止しています。ヘッダーにレポート用のディレクティブを付けず、届いたレポートはすべて破棄します。"
+
+#. translators: 1: number of reports, 2: time.
+#: includes/admin/class-admin-page.php:179
+#, php-format
+msgid "More than %1$s reports arrived in one minute, so report collection is off until %2$s to spare the server. The policy itself is still sent. Decide on the sources with the most reports first (allow, or fix the page), then resume collection on the Overview tab."
+msgstr "1 分間に %1$s 件を超えるレポートが届いたため、サーバーの負荷を抑えるよう %2$s までレポートの収集を止めています。ポリシー自体は送り続けています。レポートの多い読み込み元から先に判断（許可、またはページを修正）し、「概要」タブで収集を再開してください。"
+
+#: includes/admin/class-admin-page.php:186
+msgid "The delivery mode was not changed: reports are collected from administrators only, and a web server sends one header to everyone, so it cannot carry their key. Turn on reports from visitors on the Overview tab first, or keep Plugin mode and export the policy without reporting."
+msgstr "配信モードは変更していません。レポートは管理者からのみ集めていますが、Web サーバーは全員に同じヘッダーを送るため、管理者用のキーを付けられません。先に「概要」タブで訪問者からのレポートをオンにするか、プラグインモードのまま、レポートなしでポリシーを書き出してください。"
+
+#: includes/admin/class-admin-page.php:260
+msgid "No policy is sent."
+msgstr "ポリシーを送っていません。"
+
+#: includes/admin/class-admin-page.php:261
+msgid "The candidate policy is sent as Content-Security-Policy-Report-Only. Nothing is blocked; browsers report what the policy would block."
+msgstr "候補のポリシーを Content-Security-Policy-Report-Only として送っています。何もブロックしません。ポリシーがブロックするはずのものを、ブラウザーが報告します。"
+
+#: includes/admin/class-admin-page.php:262
+msgid "The enforced policy is sent as Content-Security-Policy. Browsers block what it does not allow and report it."
+msgstr "強制中のポリシーを Content-Security-Policy として送っています。許可していないものをブラウザーがブロックし、報告します。"
+
+#: includes/admin/class-admin-page.php:263
+msgid "The enforced policy blocks; the candidate is tried next to it in Report-Only mode before it is promoted or discarded."
+msgstr "強制中のポリシーがブロックします。候補はその横で Report-Only モードで試し、昇格するか破棄するかを決めます。"
+
+#: includes/admin/class-admin-page.php:267 includes/class-plugin.php:208
+msgid "Stage"
+msgstr "段階"
+
+#: includes/admin/class-admin-page.php:270
+msgid "The candidate policy is sent as Content-Security-Policy-Report-Only to logged-in administrators only. Nothing is blocked; your browser reports what the policy would block on the pages you open. Visitors receive no header."
+msgstr "候補のポリシーを Content-Security-Policy-Report-Only として、ログイン中の管理者だけに送っています。何もブロックしません。あなたが開いたページで、ポリシーがブロックするはずのものをブラウザーが報告します。訪問者にはヘッダーを送りません。"
+
+#: includes/admin/class-admin-page.php:272
+msgid "Visitors receive the enforced policy without a report address: only administrators' browsers report, so what is blocked for visitors is not reported."
+msgstr "訪問者には、強制中のポリシーをレポートの送信先なしで送っています。報告するのは管理者のブラウザーだけなので、訪問者に対してブロックされたものは報告されません。"
+
+#: includes/admin/class-admin-page.php:279
+#: includes/admin/class-admin-page.php:301
+#: includes/admin/class-admin-page.php:340
+#: includes/admin/class-admin-page.php:1166 includes/class-workflow.php:307
+msgid "Off"
+msgstr "オフ"
+
+#: includes/admin/class-admin-page.php:280
+msgid "Observe (Report-Only)"
+msgstr "観察 (Report-Only)"
+
+#: includes/admin/class-admin-page.php:281
+#: includes/admin/class-admin-page.php:976 includes/class-workflow.php:309
+msgid "Enforce"
+msgstr "強制"
+
+#: includes/admin/class-admin-page.php:290
+msgid "current"
+msgstr "現在"
+
+#: includes/admin/class-admin-page.php:297
+msgid "Enforced slot (Content-Security-Policy)"
+msgstr "強制スロット (Content-Security-Policy)"
+
+#. translators: %d: revision id.
+#: includes/admin/class-admin-page.php:297
+#: includes/admin/class-admin-page.php:298
+#, php-format
+msgid "Revision %d"
+msgstr "リビジョン %d"
+
+#. translators: %d: revision id.
+#: includes/admin/class-admin-page.php:297
+#: includes/admin/class-admin-page.php:298
+msgid "Empty"
+msgstr "空"
+
+#: includes/admin/class-admin-page.php:298
+msgid "Candidate slot (Report-Only)"
+msgstr "候補スロット (Report-Only)"
+
+#: includes/admin/class-admin-page.php:299
+#: includes/admin/class-admin-page.php:1111 includes/class-plugin.php:220
+msgid "Delivery mode"
+msgstr "配信モード"
+
+#: includes/admin/class-admin-page.php:299
+msgid "Server (the web server sends the header)"
+msgstr "サーバー (Web サーバーがヘッダーを送る)"
+
+#: includes/admin/class-admin-page.php:299
+msgid "Plugin (Sekisho sends the header)"
+msgstr "プラグイン (Sekisho がヘッダーを送る)"
+
+#: includes/admin/class-admin-page.php:300
+msgid "Reports from"
+msgstr "レポートを受け取る対象"
+
+#: includes/admin/class-admin-page.php:300
+msgid "Logged-in administrators only"
+msgstr "ログイン中の管理者のみ"
+
+#: includes/admin/class-admin-page.php:300
+msgid "All visitors"
+msgstr "すべての訪問者"
+
+#: includes/admin/class-admin-page.php:301
+#: includes/admin/class-admin-page.php:1173
+msgid "Administrator preview"
+msgstr "管理者プレビュー"
+
+#: includes/admin/class-admin-page.php:301
+msgid "On: the candidate is enforced for you and other administrators only"
+msgstr "オン: あなたと他の管理者にだけ、候補を強制します"
+
+#: includes/admin/class-admin-page.php:304
+msgid "Next step"
+msgstr "次の手順"
+
+#: includes/admin/class-admin-page.php:309
+msgid "Start by observing: the starter policy allows only this site, so every outside source shows up in the reports. Nothing is blocked, and only you and other logged-in administrators receive the policy and report."
+msgstr "まず観察から始めます。初期ポリシーはこのサイト自身だけを許可するので、外部の読み込み元はすべてレポートに現れます。何もブロックしません。ポリシーを受け取って報告するのは、あなたとほかのログイン中の管理者だけです。"
+
+#: includes/admin/class-admin-page.php:310
+msgid "Start observing with the starter policy"
+msgstr "初期ポリシーで観察を始める"
+
+#. translators: %d: revision id.
+#: includes/admin/class-admin-page.php:313
+#, php-format
+msgid "Observe revision %d again"
+msgstr "リビジョン %d をもう一度観察する"
+
+#: includes/admin/class-admin-page.php:317
+msgid "While logged in, use the site in this browser as a visitor would: open the front page, a post, a search; send the contact form; put something in the cart and go through the checkout. A form or a payment script is only reported when it is used. Then review the reported sources (allow, ignore or fix). Before enforcing, run the self-check below: it reads the pages as a visitor and lists what they load that the policy does not allow, such as analytics that is left out for logged-in administrators."
+msgstr "ログインしたまま、このブラウザーで訪問者と同じようにサイトを使ってください。フロントページ、投稿、検索を開く。お問い合わせフォームを送信する。商品をカートに入れて購入手続きを最後まで進める。フォームや決済のスクリプトは、実際に使ったときにだけ報告されます。そのあと、報告された読み込み元を確認します（許可・無視・要修正）。強制する前に、下のセルフチェックを実行してください。訪問者としてページを読み、ポリシーが許可していない読み込み元を一覧にします。ログイン中の管理者には出力されないアクセス解析なども見つかります。"
+
+#: includes/admin/class-admin-page.php:318
+msgid "Visit the site"
+msgstr "サイトを表示"
+
+#: includes/admin/class-admin-page.php:320
+msgid "Review the reported sources (allow, ignore or fix). When nothing new has appeared for a while, enforce the candidate."
+msgstr "報告された読み込み元を確認します (許可、無視、要修正)。しばらく新しいものが現れなくなったら、候補を強制します。"
+
+#: includes/admin/class-admin-page.php:322
+msgid "Review sources"
+msgstr "読み込み元を確認"
+
+#: includes/admin/class-admin-page.php:323
+msgid "Enforce the candidate"
+msgstr "候補を強制する"
+
+#: includes/admin/class-admin-page.php:323
+msgid "Enforce the candidate policy? Browsers will block what it does not allow, for every visitor. Reports come from administrators only: what a script loads after the page is there (for example through a tag manager) is not found by the self-check, and you will not see it blocked for visitors. Turn on reports from visitors for a while to see it."
+msgstr "候補のポリシーを強制しますか？ 許可していないものを、すべての訪問者のブラウザーがブロックします。レポートは管理者からのみ集めています。ページの表示後にスクリプトが読み込むもの（タグマネージャー経由など）は、セルフチェックでは見つからず、訪問者に対してブロックされても分かりません。確認するには、訪問者からのレポートをしばらくオンにしてください。"
+
+#: includes/admin/class-admin-page.php:323
+msgid "Enforce the candidate policy? Browsers will block what it does not allow, for every visitor."
+msgstr "候補のポリシーを強制しますか？ 許可していないものを、すべての訪問者のブラウザーがブロックします。"
+
+#: includes/admin/class-admin-page.php:325
+msgid "Adding a source applies at once. Removing a source or adding a directive goes into the candidate slot for a trial first."
+msgstr "読み込み元の追加はすぐに反映されます。読み込み元の削除とディレクティブの追加は、まず候補スロットで試します。"
+
+#: includes/admin/class-admin-page.php:326
+#: includes/admin/class-admin-page.php:331
+msgid "Back to Observe"
+msgstr "観察に戻す"
+
+#: includes/admin/class-admin-page.php:326
+#: includes/admin/class-admin-page.php:331
+msgid "Stop blocking and only report again?"
+msgstr "ブロックをやめて、報告だけに戻しますか？"
+
+#: includes/admin/class-admin-page.php:328
+msgid "A tightened candidate is being tried in Report-Only mode. Check the reports, then promote or discard it."
+msgstr "厳しくした候補を Report-Only モードで試しています。レポートを確認してから、昇格するか破棄してください。"
+
+#: includes/admin/class-admin-page.php:329
+msgid "Promote the candidate"
+msgstr "候補を昇格する"
+
+#: includes/admin/class-admin-page.php:329
+msgid "Replace the enforced policy with the candidate?"
+msgstr "強制中のポリシーを候補に置き換えますか？"
+
+#: includes/admin/class-admin-page.php:330
+msgid "Discard the candidate"
+msgstr "候補を破棄する"
+
+#: includes/admin/class-admin-page.php:330
+msgid "Discard the candidate? The enforced policy stays."
+msgstr "候補を破棄しますか？ 強制中のポリシーはそのまま残ります。"
+
+#: includes/admin/class-admin-page.php:340
+msgid "Reports from visitors"
+msgstr "訪問者からのレポート"
+
+#: includes/admin/class-admin-page.php:340
+#: includes/admin/class-admin-page.php:1165 includes/class-plugin.php:225
+msgid "On"
+msgstr "オン"
+
+#: includes/admin/class-admin-page.php:341
+msgid "By default only logged-in administrators' browsers report, with a key in the report address, so nobody else can send reports and visitors cause no extra requests. You see what the pages you open load."
+msgstr "既定では、ログイン中の管理者のブラウザーだけが報告します。レポートの送信先にキーが付くので、ほかの誰もレポートを送れず、訪問者による余分なリクエストも発生しません。分かるのは、あなたが開いたページが読み込むものです。"
+
+#: includes/admin/class-admin-page.php:342
+msgid "With reports from visitors you also see pages you did not open, sources that only load for logged-out visitors, what scripts load after the page is there, and what an enforced policy blocks for them. The price: browsers send these reports without authentication, so anyone can send forged ones. They cannot change the policy and the table stays limited, but they can fill the review list with names that do not exist, crowd out real new sources, and switch collection off for an hour at a time. On a busy site every report is also one more request to WordPress. So they are on for a limited time and then switch off by themselves."
+msgstr "訪問者からのレポートをオンにすると、あなたが開かなかったページ、ログアウト中の訪問者にだけ読み込まれるもの、ページの表示後にスクリプトが読み込むもの、強制中のポリシーが訪問者に対してブロックしたものも分かります。代わりに、ブラウザーはこのレポートを認証なしで送るため、誰でも偽のレポートを送れるようになります。偽のレポートでポリシーが変わることはなく、テーブルの上限も守られますが、確認の一覧を存在しない名前で埋める、本物の新しい読み込み元を押し出す、収集を 1 時間ずつ止める、といったことはできます。アクセスの多いサイトでは、レポート 1 件ごとに WordPress へのリクエストが 1 つ増えます。そのため、オンにできるのは一定の時間だけで、時間が来ると自動でオフになります。"
+
+#. translators: 1: date and time, 2: time left, for example "5 hours".
+#: includes/admin/class-admin-page.php:347
+#, php-format
+msgid "On until %1$s (%2$s left). Then only administrators' browsers report again."
+msgstr "%1$s までオンです（残り %2$s）。そのあとは、管理者のブラウザーだけが報告する状態に戻ります。"
+
+#: includes/admin/class-admin-page.php:351
+msgid "How long"
+msgstr "期間"
+
+#: includes/admin/class-admin-page.php:353
+msgid "24 hours"
+msgstr "24 時間"
+
+#: includes/admin/class-admin-page.php:354
+msgid "3 days"
+msgstr "3 日"
+
+#: includes/admin/class-admin-page.php:355
+msgid "7 days"
+msgstr "7 日"
+
+#: includes/admin/class-admin-page.php:360
+msgid "Also collect reports from visitors"
+msgstr "訪問者からもレポートを集める"
+
+#: includes/admin/class-admin-page.php:360
+msgid "Collect reports from every visitor for this time? Anyone can then send reports, also forged ones."
+msgstr "この期間、すべての訪問者からレポートを集めますか？ 誰でもレポートを送れるようになるため、偽のレポートが混ざる可能性があります。"
+
+#: includes/admin/class-admin-page.php:361
+msgid "Make a new key"
+msgstr "キーを作り直す"
+
+#: includes/admin/class-admin-page.php:361
+msgid "Replace the key in the report address? Do this when the response headers of a page were shown to someone else. Reports that carry the old key are dropped."
+msgstr "レポートの送信先のキーを作り直しますか？ ページのレスポンスヘッダーをほかの人に見せたときに行ってください。古いキーの付いたレポートは破棄します。"
+
+#: includes/admin/class-admin-page.php:363
+msgid "Start the time again"
+msgstr "期間を取り直す"
+
+#: includes/admin/class-admin-page.php:364
+msgid "Administrators only again"
+msgstr "管理者のみに戻す"
+
+#: includes/admin/class-admin-page.php:364
+msgid "Stop collecting reports from visitors? Only logged-in administrators' browsers will report."
+msgstr "訪問者からのレポートの収集をやめますか？ 報告するのは、ログイン中の管理者のブラウザーだけになります。"
+
+#: includes/admin/class-admin-page.php:374
+msgid "Readiness"
+msgstr "準備状況"
+
+#: includes/admin/class-admin-page.php:375
+msgid "Suggested before enforcing: at least 7 days of observation, 3 days without a new source, and a decision for every source. This is advice, not a gate."
+msgstr "強制する前の目安: 7日以上の観察、新しい読み込み元が現れない日が3日、すべての読み込み元への判断。これは助言であり、条件ではありません。"
+
+#: includes/admin/class-admin-page.php:378
+msgid "Days observed"
+msgstr "観察した日数"
+
+#: includes/admin/class-admin-page.php:379
+msgid "Reports against the policies in use"
+msgstr "使用中のポリシーへのレポート数"
+
+#: includes/admin/class-admin-page.php:380
+msgid "Days since a new source appeared"
+msgstr "新しい読み込み元が最後に現れてからの日数"
+
+#: includes/admin/class-admin-page.php:381
+msgid "Sources without a decision"
+msgstr "判断していない読み込み元"
+
+#: includes/admin/class-admin-page.php:382
+msgid "Suggestion"
+msgstr "目安"
+
+#: includes/admin/class-admin-page.php:382
+msgid "Looks ready"
+msgstr "準備できているようです"
+
+#: includes/admin/class-admin-page.php:382
+msgid "Keep observing"
+msgstr "観察を続けてください"
+
+#: includes/admin/class-admin-page.php:389
+msgid "Self-check"
+msgstr "セルフチェック"
+
+#: includes/admin/class-admin-page.php:390
+msgid "Requests the front page and the pages listed in Settings as a visitor, twice each (the second response is the one a page cache serves), and checks that the header is there, with the current revision, and that nothing else sends a policy. It also reads the HTML and lists what the page loads that the policy does not allow."
+msgstr "フロントページと「設定」で指定したページを、訪問者として 2 回ずつ取得します（2 回目はページキャッシュが返す応答です）。ヘッダーがあるか、現在のリビジョンか、ほかにポリシーを送っているものがないかを確認します。あわせて HTML を読み、ページが読み込むもののうち、ポリシーが許可していないものを一覧にします。"
+
+#: includes/admin/class-admin-page.php:392
+msgid "This check is not logged in, so it sees what a visitor receives: the enforced policy without a report address, and no Report-Only policy."
+msgstr "このチェックはログインせずに行うので、訪問者が受け取るものを確認します。強制中のポリシー（レポートの送信先なし）だけで、Report-Only のポリシーは含みません。"
+
+#: includes/admin/class-admin-page.php:395
+msgid "Run the self-check"
+msgstr "セルフチェックを実行"
+
+#: includes/admin/class-admin-page.php:399
+msgid "Pause and stop"
+msgstr "一時停止と停止"
+
+#: includes/admin/class-admin-page.php:404
+msgid "Resume collection"
+msgstr "収集を再開"
+
+#: includes/admin/class-admin-page.php:405
+msgid "Pause collection"
+msgstr "収集を一時停止"
+
+#: includes/admin/class-admin-page.php:407
+msgid "Stop sending"
+msgstr "送信を停止"
+
+#: includes/admin/class-admin-page.php:407
+msgid "Stop sending the policy? Both slots are emptied; revisions stay."
+msgstr "ポリシーの送信を停止しますか？ 両方のスロットが空になります。リビジョンは残ります。"
+
+#: includes/admin/class-admin-page.php:412
+msgid "If the site breaks and this screen cannot help: add define( 'SEKISHO_DISABLE', true ); to wp-config.php, or run wp sekisho off. The policy is never sent on admin screens."
+msgstr "サイトが壊れ、この画面でも対処できないとき: wp-config.php に define( 'SEKISHO_DISABLE', true ); を追加するか、wp sekisho off を実行してください。管理画面にはポリシーを送りません。"
+
+#: includes/admin/class-admin-page.php:414
+msgid "In Server mode Sekisho cannot remove the header: delete the lines between # BEGIN Sekisho and # END Sekisho (Apache), or the add_header lines (nginx), from the server configuration."
+msgstr "サーバーモードでは、Sekisho はヘッダーを取り除けません。サーバーの設定から、# BEGIN Sekisho と # END Sekisho の間の行 (Apache)、または add_header の行 (nginx) を削除してください。"
+
+#: includes/admin/class-admin-page.php:428
+msgid "Not run yet."
+msgstr "まだ実行していません。"
+
+#: includes/admin/class-admin-page.php:432
+msgid "Good"
+msgstr "良好"
+
+#: includes/admin/class-admin-page.php:433
+msgid "Needs attention"
+msgstr "要確認"
+
+#: includes/admin/class-admin-page.php:434
+msgid "Problem"
+msgstr "問題あり"
+
+#. translators: %s: date and time.
+#: includes/admin/class-admin-page.php:437
+#, php-format
+msgid "Last run: %s"
+msgstr "最終実行: %s"
+
+#: includes/admin/class-admin-page.php:477
+msgid "The report table is missing. Deactivate and activate Sekisho to create it."
+msgstr "レポート用のテーブルがありません。Sekisho を無効化してから有効化すると作成されます。"
+
+#. translators: %d: row limit.
+#: includes/admin/class-admin-page.php:496
+#, php-format
+msgid "The report table is full (%d rows). Sources already seen are still counted; a new source only replaces a row that was reported once and not for a day. Decide on sources, wait for old revisions to be pruned, or raise the limit in Settings."
+msgstr "レポートのテーブルがいっぱいです (%d 行)。すでに記録した読み込み元は引き続き数えます。新しい読み込み元は、1 回しか報告されておらず 1 日以上報告のない行とだけ入れ替わります。読み込み元を判断するか、古いリビジョンの整理を待つか、「設定」で上限を上げてください。"
+
+#. translators: 1: number of rows, 2: time.
+#: includes/admin/class-admin-page.php:500
+#, php-format
+msgid "New sources arrived faster than %1$s a minute (last at %2$s), so some were not recorded. A real source is reported again by the next visitor; many unknown names at once are usually forged reports."
+msgstr "新しい読み込み元が 1 分間に %1$s 件を超える速さで届いたため（最後は %2$s）、一部を記録していません。本物の読み込み元は、次の訪問者からまた報告されます。知らない名前が一度に大量に届く場合は、たいてい偽のレポートです。"
+
+#: includes/admin/class-admin-page.php:503
+msgid "Reports are collected from logged-in administrators only, so these come from the pages you and other administrators opened. That says who sent the report, not that the source is wanted: a comment or a post by someone else can make a page load anything. Decide on the source and its label. Sekisho never allows anything by itself."
+msgstr "レポートはログイン中の管理者からのみ集めているので、ここにあるのは、あなたやほかの管理者が開いたページからのものです。分かるのはレポートの送り主だけで、その読み込み元が必要なものかどうかは分かりません。ほかの人のコメントや投稿は、ページに何でも読み込ませることができます。読み込み元とそのラベルを見て判断してください。Sekisho が自動で何かを許可することはありません。"
+
+#: includes/admin/class-admin-page.php:505
+msgid "Reports are sent by browsers without authentication: anyone can send one that names any domain, and counts can be inflated. Decide on the source and its label, not on the count. Sekisho never allows anything by itself."
+msgstr "レポートはブラウザーが認証なしで送ります。誰でも、どのドメインの名前でも送ることができ、件数は水増しできます。件数ではなく、読み込み元とそのラベルで判断してください。Sekisho が自動で許可することはありません。"
+
+#: includes/admin/class-admin-page.php:511
+#: includes/admin/class-admin-page.php:607
+msgid "Directive"
+msgstr "ディレクティブ"
+
+#: includes/admin/class-admin-page.php:513
+msgid "All"
+msgstr "すべて"
+
+#: includes/admin/class-admin-page.php:522
+#: includes/admin/class-admin-page.php:612
+msgid "Decision"
+msgstr "判断"
+
+#: includes/admin/class-admin-page.php:526
+#: includes/admin/class-admin-page.php:540
+msgid "Any"
+msgstr "指定なし"
+
+#: includes/admin/class-admin-page.php:527
+msgid "Undecided"
+msgstr "未判断"
+
+#: includes/admin/class-admin-page.php:528
+#: includes/admin/class-admin-page.php:598
+#: includes/admin/class-admin-page.php:909
+msgid "Allowed"
+msgstr "許可"
+
+#: includes/admin/class-admin-page.php:529
+#: includes/admin/class-admin-page.php:599
+msgid "Ignored"
+msgstr "無視"
+
+#: includes/admin/class-admin-page.php:530
+#: includes/admin/class-admin-page.php:565
+#: includes/admin/class-admin-page.php:600
+msgid "To fix"
+msgstr "要修正"
+
+#: includes/admin/class-admin-page.php:538
+#: includes/admin/class-admin-page.php:611
+msgid "Status"
+msgstr "状態"
+
+#: includes/admin/class-admin-page.php:541
+#: includes/admin/class-admin-page.php:686
+msgid "Blocked for visitors"
+msgstr "訪問者にブロック中"
+
+#: includes/admin/class-admin-page.php:542
+#: includes/admin/class-admin-page.php:689
+msgid "Reported only"
+msgstr "報告のみ"
+
+#: includes/admin/class-admin-page.php:545
+msgid "Unknown only"
+msgstr "不明のみ"
+
+#: includes/admin/class-admin-page.php:546
+msgid "Show noise and ignored"
+msgstr "ノイズと無視を表示"
+
+#: includes/admin/class-admin-page.php:547
+msgid "Filter"
+msgstr "絞り込み"
+
+#: includes/admin/class-admin-page.php:550
+msgid "Sources to review"
+msgstr "確認する読み込み元"
+
+#: includes/admin/class-admin-page.php:553
+msgid "No policy is in use, so nothing is reported. Start observing on the Overview tab."
+msgstr "使用中のポリシーがないため、何も報告されません。「概要」タブで観察を始めてください。"
+
+#: includes/admin/class-admin-page.php:555
+msgid "No sources match. Reports appear here as visitors open pages."
+msgstr "該当する読み込み元はありません。訪問者がページを開くと、ここにレポートが現れます。"
+
+#. translators: %d: number of sources.
+#: includes/admin/class-admin-page.php:561
+#, php-format
+msgid "%d source is hidden by the filters (noise and ignored sources are hidden by default; they are still counted)."
+msgid_plural "%d sources are hidden by the filters (noise and ignored sources are hidden by default; they are still counted)."
+msgstr[0] "%d件の読み込み元が絞り込みで隠れています (ノイズと無視した読み込み元は初期状態で隠れます。件数は数え続けます)。"
+
+#: includes/admin/class-admin-page.php:567
+msgid "Sources marked \"fix\" stay here until no report has arrived for 7 days."
+msgstr "「要修正」にした読み込み元は、レポートが7日間届かなくなるまでここに残ります。"
+
+#: includes/admin/class-admin-page.php:570
+msgid "Nothing to fix."
+msgstr "修正するものはありません。"
+
+#. translators: %d: number of sources.
+#: includes/admin/class-admin-page.php:576
+#, php-format
+msgid "Older policies (%d sources)"
+msgstr "以前のポリシー (読み込み元 %d件)"
+
+#. translators: %d: number of sources.
+#: includes/admin/class-admin-page.php:577
+msgid "Reports against revisions that are no longer in a slot, mostly from pages kept by a cache or the browser. Decisions are per directive and source, so you can also decide here. Rows are deleted 30 days after they were last seen (see Settings)."
+msgstr "スロットから外れたリビジョンへのレポートです。多くは、キャッシュやブラウザーに残っていたページから届きます。判断はディレクティブと読み込み元ごとなので、ここでも判断できます。行は最後に届いてから30日後に削除します (「設定」を参照)。"
+
+#: includes/admin/class-admin-page.php:606
+#: includes/admin/class-admin-page.php:827
+#: includes/admin/class-admin-page.php:833 assets/admin.js:162
+msgid "Source"
+msgstr "読み込み元"
+
+#: includes/admin/class-admin-page.php:609
+msgid "Seen"
+msgstr "検出"
+
+#: includes/admin/class-admin-page.php:610
+msgid "Pages and source file"
+msgstr "ページと発生元ファイル"
+
+#: includes/admin/class-admin-page.php:627 includes/class-plugin.php:221
+msgid "Plugin"
+msgstr "プラグイン"
+
+#: includes/admin/class-admin-page.php:628
+msgid "Theme"
+msgstr "テーマ"
+
+#: includes/admin/class-admin-page.php:629
+msgid "Core"
+msgstr "コア"
+
+#: includes/admin/class-admin-page.php:634
+msgid "Noise"
+msgstr "ノイズ"
+
+#: includes/admin/class-admin-page.php:637
+msgid "Unknown"
+msgstr "不明"
+
+#: includes/admin/class-admin-page.php:649
+msgid "Sample:"
+msgstr "サンプル:"
+
+#. translators: %s: date and time.
+#: includes/admin/class-admin-page.php:664
+#, php-format
+msgid "First: %s"
+msgstr "最初: %s"
+
+#. translators: %s: date and time.
+#: includes/admin/class-admin-page.php:666
+#, php-format
+msgid "Last: %s"
+msgstr "最後: %s"
+
+#. translators: %s: page path.
+#: includes/admin/class-admin-page.php:672
+#, php-format
+msgid "First page: %s"
+msgstr "最初のページ: %s"
+
+#. translators: %s: page path.
+#: includes/admin/class-admin-page.php:674
+#, php-format
+msgid "Latest page: %s"
+msgstr "最新のページ: %s"
+
+#: includes/admin/class-admin-page.php:676
+msgid "File:"
+msgstr "ファイル:"
+
+#: includes/admin/class-admin-page.php:679
+msgid "Browsers:"
+msgstr "ブラウザー:"
+
+#: includes/admin/class-admin-page.php:692
+msgid "Earlier revision"
+msgstr "以前のリビジョン"
+
+#: includes/admin/class-admin-page.php:692
+msgid "Not reported against the current policy yet."
+msgstr "現在のポリシーに対しては、まだ報告されていません。"
+
+#: includes/admin/class-admin-page.php:695
+msgid "Logged-in users only"
+msgstr "ログイン中のユーザーのみ"
+
+#: includes/admin/class-admin-page.php:708
+#: includes/admin/class-admin-page.php:850
+#: includes/admin/class-admin-page.php:943 assets/admin.js:168
+msgid "Note"
+msgstr "メモ"
+
+#: includes/admin/class-admin-page.php:709
+msgid "Note (why)"
+msgstr "メモ (理由)"
+
+#. translators: %s: source expression.
+#: includes/admin/class-admin-page.php:714
+#, php-format
+msgid "Allow %s"
+msgstr "%s を許可"
+
+#. translators: 1: service name, 2: number of sources.
+#: includes/admin/class-admin-page.php:730
+#, php-format
+msgid "Allow %1$s (%2$d sources)"
+msgstr "%1$s を許可 (読み込み元 %2$d件)"
+
+#: includes/admin/class-admin-page.php:734
+msgid "Ignore"
+msgstr "無視"
+
+#: includes/admin/class-admin-page.php:735
+msgid "Fix"
+msgstr "要修正"
+
+#: includes/admin/class-admin-page.php:737
+msgid "Clear decision"
+msgstr "判断を取り消す"
+
+#: includes/admin/class-admin-page.php:781
+msgid "No policy is in use. Saving stores a new revision; start observing it from the Overview tab."
+msgstr "使用中のポリシーはありません。保存すると新しいリビジョンとして残ります。「概要」タブから観察を始めてください。"
+
+#: includes/admin/class-admin-page.php:782
+msgid "Saving creates a new candidate revision (Report-Only)."
+msgstr "保存すると、新しい候補のリビジョン (Report-Only) を作ります。"
+
+#: includes/admin/class-admin-page.php:783
+msgid "Saving a change that only adds sources creates a new enforced revision at once. A change that removes a source or adds a directive goes into the candidate slot for a trial."
+msgstr "読み込み元を追加するだけの変更は、保存するとすぐに新しい強制リビジョンになります。読み込み元の削除やディレクティブの追加を含む変更は、候補スロットで試します。"
+
+#: includes/admin/class-admin-page.php:784
+msgid "You are editing the trial candidate. Saving creates a new candidate revision."
+msgstr "試行中の候補を編集しています。保存すると、新しい候補のリビジョンを作ります。"
+
+#: includes/admin/class-admin-page.php:788
+msgid "What this policy protects, and what it does not"
+msgstr "このポリシーが守るもの、守らないもの"
+
+#: includes/admin/class-admin-page.php:789
+msgid "The policy keeps 'unsafe-inline' in script-src and style-src, because WordPress, themes and plugins print inline scripts and styles everywhere. So it does not stop injected inline scripts. It does block and report scripts, frames, connections, fonts and images from origins nobody approved, restricts base-uri, form-action, frame-ancestors and object-src, and keeps a record of what the site loads."
+msgstr "このポリシーは script-src と style-src に 'unsafe-inline' を残します。WordPress、テーマ、プラグインが、インラインのスクリプトとスタイルをあらゆる場所に出力するためです。そのため、注入されたインラインスクリプトは止められません。誰も承認していないオリジンからのスクリプト、フレーム、接続、フォント、画像はブロックして報告し、base-uri、form-action、frame-ancestors、object-src を制限し、サイトが何を読み込んでいるかの記録を残します。"
+
+#. translators: %d: revision id.
+#: includes/admin/class-admin-page.php:797
+#, php-format
+msgid "Editing revision %d"
+msgstr "リビジョン %d を編集中"
+
+#: includes/admin/class-admin-page.php:799
+msgid "Editing the starter policy"
+msgstr "初期ポリシーを編集中"
+
+#: includes/admin/class-admin-page.php:802
+#: includes/admin/class-admin-page.php:967
+msgid "candidate"
+msgstr "候補"
+
+#: includes/admin/class-admin-page.php:804
+#: includes/admin/class-admin-page.php:967
+msgid "enforced"
+msgstr "強制"
+
+#: includes/admin/class-admin-page.php:812
+msgid "Directives"
+msgstr "ディレクティブ"
+
+#: includes/admin/class-admin-page.php:813
+msgid "Raw text"
+msgstr "テキスト"
+
+#: includes/admin/class-admin-page.php:821 assets/admin.js:211
+msgid "Remove directive"
+msgstr "ディレクティブを削除"
+
+#: includes/admin/class-admin-page.php:824
+msgid "Takes no sources. Takes effect only in the enforced slot; browsers ignore it in Report-Only mode."
+msgstr "読み込み元は指定しません。強制スロットでのみ有効です。Report-Only モードではブラウザーが無視します。"
+
+#: includes/admin/class-admin-page.php:827
+msgid "Note (why it is there)"
+msgstr "メモ (許可している理由)"
+
+#: includes/admin/class-admin-page.php:827
+#: includes/admin/class-admin-page.php:851 assets/admin.js:171
+msgid "Remove"
+msgstr "削除"
+
+#: includes/admin/class-admin-page.php:835
+msgid "Inline code is allowed: this policy does not stop injected inline scripts."
+msgstr "インラインのコードを許可しています。このポリシーは、注入されたインラインスクリプトを止められません。"
+
+#: includes/admin/class-admin-page.php:838
+msgid "Warning"
+msgstr "警告"
+
+#. translators: 1: user name, 2: date.
+#: includes/admin/class-admin-page.php:845
+#, php-format
+msgid "Added by %1$s, %2$s"
+msgstr "追加: %1$s、%2$s"
+
+#: includes/admin/class-admin-page.php:856 assets/admin.js:222
+msgid "Add source"
+msgstr "読み込み元を追加"
+
+#: includes/admin/class-admin-page.php:861
+msgid "Add a directive"
+msgstr "ディレクティブを追加"
+
+#: includes/admin/class-admin-page.php:869
+msgid "Add"
+msgstr "追加"
+
+#: includes/admin/class-admin-page.php:874
+msgid "One directive per line. report-uri and report-to are added by Sekisho and dropped here. Notes of unchanged sources are kept; new sources get the revision note."
+msgstr "1行に1ディレクティブ。report-uri と report-to は Sekisho が付けるので、ここでは取り除きます。変更のない読み込み元のメモは残り、新しい読み込み元にはリビジョンのメモが付きます。"
+
+#: includes/admin/class-admin-page.php:879
+msgid "Revision note (why this change)"
+msgstr "リビジョンのメモ (この変更の理由)"
+
+#: includes/admin/class-admin-page.php:883
+msgid "Save as a new revision"
+msgstr "新しいリビジョンとして保存"
+
+#: includes/admin/class-admin-page.php:885
+msgid "Try it in the candidate slot first, even if it only adds sources"
+msgstr "読み込み元を追加するだけの変更でも、まず候補スロットで試す"
+
+#: includes/admin/class-admin-page.php:891
+msgid "Header value"
+msgstr "ヘッダーの値"
+
+#: includes/admin/class-admin-page.php:907
+msgid "Started"
+msgstr "開始"
+
+#: includes/admin/class-admin-page.php:908
+msgid "Edited"
+msgstr "編集"
+
+#: includes/admin/class-admin-page.php:910
+msgid "Imported"
+msgstr "インポート"
+
+#: includes/admin/class-admin-page.php:911
+msgid "Rolled back"
+msgstr "巻き戻し"
+
+#: includes/admin/class-admin-page.php:915
+msgid "Revisions"
+msgstr "リビジョン"
+
+#: includes/admin/class-admin-page.php:916
+msgid "Every change is a new revision. The last 20 are kept (revisions in a slot are always kept). Any of them can be put back into a slot."
+msgstr "変更はすべて新しいリビジョンになります。直近の20件を残します (スロットに入っているリビジョンは常に残します)。どのリビジョンもスロットに戻せます。"
+
+#: includes/admin/class-admin-page.php:918
+msgid "No revisions yet."
+msgstr "リビジョンはまだありません。"
+
+#: includes/admin/class-admin-page.php:921
+msgid "Compare"
+msgstr "比較"
+
+#: includes/admin/class-admin-page.php:928
+msgid "with"
+msgstr "と"
+
+#: includes/admin/class-admin-page.php:935
+msgid "Show diff"
+msgstr "差分を表示"
+
+#: includes/admin/class-admin-page.php:941
+msgid "Revision"
+msgstr "リビジョン"
+
+#: includes/admin/class-admin-page.php:942
+msgid "When and who"
+msgstr "日時とユーザー"
+
+#: includes/admin/class-admin-page.php:944
+#: includes/admin/class-admin-page.php:1046
+msgid "Slot"
+msgstr "スロット"
+
+#: includes/admin/class-admin-page.php:945
+msgid "Put back into a slot"
+msgstr "スロットに戻す"
+
+#. translators: %d: number of warnings.
+#: includes/admin/class-admin-page.php:959
+#, php-format
+msgid "%d warning"
+msgid_plural "%d warnings"
+msgstr[0] "警告 %d件"
+
+#. translators: %d: revision id.
+#: includes/admin/class-admin-page.php:983
+#, php-format
+msgid "Put revision %d into the enforced slot? It blocks for every visitor at once."
+msgstr "リビジョン %d を強制スロットに入れますか？ すぐに、すべての訪問者に対してブロックします。"
+
+#: includes/admin/class-admin-page.php:989
+msgid "Candidate"
+msgstr "候補"
+
+#. translators: %d: revision id.
+#: includes/admin/class-admin-page.php:1021
+#, php-format
+msgid "Enforced (revision %d)"
+msgstr "強制 (リビジョン %d)"
+
+#. translators: %d: revision id.
+#: includes/admin/class-admin-page.php:1025
+#, php-format
+msgid "Candidate, Report-Only (revision %d)"
+msgstr "候補、Report-Only (リビジョン %d)"
+
+#: includes/admin/class-admin-page.php:1030
+msgid "Copy the policy into the web server configuration. With the reporting directives, Sekisho keeps receiving reports (Server mode). Without them, the header stays in the server configuration and Sekisho can be deactivated and removed."
+msgstr "ポリシーを Web サーバーの設定にコピーします。レポート用のディレクティブを付けると、Sekisho はレポートを受け取り続けます (サーバーモード)。付けない場合、ヘッダーはサーバーの設定に残り、Sekisho は無効化して削除できます。"
+
+#: includes/admin/class-admin-page.php:1032
+msgid "Reports are collected from administrators only. A web server sends one header to everyone, so an export with reporting would be refused by the endpoint: export without reporting, or turn on reports from visitors on the Overview tab first."
+msgstr "レポートは管理者からのみ集めています。Web サーバーは全員に同じヘッダーを送るため、レポートありで書き出しても、受信口がレポートを受け付けません。レポートなしで書き出すか、先に「概要」タブで訪問者からのレポートをオンにしてください。"
+
+#: includes/admin/class-admin-page.php:1035
+msgid "There is no policy in a slot to export."
+msgstr "書き出せるポリシーがスロットにありません。"
+
+#: includes/admin/class-admin-page.php:1038
+msgid "Format"
+msgstr "形式"
+
+#: includes/admin/class-admin-page.php:1042
+msgid "Header"
+msgstr "ヘッダー"
+
+#: includes/admin/class-admin-page.php:1053
+msgid "Include the reporting directives"
+msgstr "レポート用のディレクティブを含める"
+
+#: includes/admin/class-admin-page.php:1054
+msgid "Leave out /wp-admin/"
+msgstr "/wp-admin/ を除外する"
+
+#: includes/admin/class-admin-page.php:1056
+msgid "Generated configuration"
+msgstr "生成された設定"
+
+#: includes/admin/class-admin-page.php:1058
+msgid "Copy"
+msgstr "コピー"
+
+#: includes/admin/class-admin-page.php:1059
+msgid "Download"
+msgstr "ダウンロード"
+
+#: includes/admin/class-admin-page.php:1063
+msgid "Sekisho is in Plugin mode and also sends this header. After you paste the configuration, switch to Server mode so the header is not sent twice."
+msgstr "Sekisho はプラグインモードで、このヘッダーを自分でも送っています。設定を貼り付けたら、ヘッダーが二重に送られないよう、サーバーモードに切り替えてください。"
+
+#: includes/admin/class-admin-page.php:1066
+msgid "Switch to Server mode"
+msgstr "サーバーモードに切り替える"
+
+#: includes/admin/class-admin-page.php:1072
+msgid "Take a backup of .htaccess first. Paste the block at the top of .htaccess, outside the # BEGIN WordPress block. Needs mod_headers (and Apache 2.4 to leave out /wp-admin/). Then run the self-check on the Overview tab."
+msgstr "先に .htaccess のバックアップを取ってください。このブロックを .htaccess の先頭、# BEGIN WordPress ブロックの外に貼り付けます。mod_headers が必要です (/wp-admin/ を除外するには Apache 2.4 も必要です)。そのあと、「概要」タブでセルフチェックを実行してください。"
+
+#: includes/admin/class-admin-page.php:1075
+msgid "Take a backup of the configuration first. Paste the lines inside the server block, then test the configuration (nginx -t) and reload nginx. Then run the self-check on the Overview tab."
+msgstr "先に設定ファイルのバックアップを取ってください。これらの行を server ブロックの中に貼り付け、設定をテストして (nginx -t)、nginx をリロードします。そのあと、「概要」タブでセルフチェックを実行してください。"
+
+#: includes/admin/class-admin-page.php:1076
+msgid "Note: add_header in a location block replaces the headers inherited from the server block. If the site has location blocks with their own add_header lines, repeat these lines there."
+msgstr "注意: location ブロックの中の add_header は、server ブロックから引き継いだヘッダーを置き換えます。独自の add_header を持つ location ブロックがある場合は、そこにも同じ行を書いてください。"
+
+#: includes/admin/class-admin-page.php:1079
+msgid "The plain header name and value, for a CDN, a load balancer or another server. Then run the self-check on the Overview tab."
+msgstr "ヘッダーの名前と値だけです。CDN、ロードバランサー、ほかのサーバー向けです。そのあと、「概要」タブでセルフチェックを実行してください。"
+
+#: includes/admin/class-admin-page.php:1082
+msgid "The policy with its notes and your decisions, for moving a reviewed policy from staging to production. Import it on the other site below; it becomes a new candidate revision and is never enforced directly."
+msgstr "ポリシーと、そのメモ、判断です。確認を終えたポリシーをステージングから本番へ移すときに使います。移す先のサイトで、下からインポートしてください。新しい候補のリビジョンになり、直接強制されることはありません。"
+
+#: includes/admin/class-admin-page.php:1088
+msgid "Import a JSON export"
+msgstr "書き出した JSON をインポート"
+
+#: includes/admin/class-admin-page.php:1089
+msgid "The policy becomes a new candidate revision (Report-Only). Decisions are added for sources that have none here."
+msgstr "ポリシーは新しい候補のリビジョン (Report-Only) になります。判断は、このサイトでまだ判断していない読み込み元にだけ追加します。"
+
+#: includes/admin/class-admin-page.php:1091
+msgid "Or paste the JSON"
+msgstr "または JSON を貼り付け"
+
+#: includes/admin/class-admin-page.php:1092
+msgid "Import as candidate"
+msgstr "候補としてインポート"
+
+#: includes/admin/class-admin-page.php:1114
+msgid "Plugin: Sekisho sends the header from PHP"
+msgstr "プラグイン: Sekisho が PHP からヘッダーを送る"
+
+#: includes/admin/class-admin-page.php:1115
+msgid "Server: the web server sends the header you copied from the Export screen"
+msgstr "サーバー: 「書き出し」画面からコピーしたヘッダーを Web サーバーが送る"
+
+#: includes/admin/class-admin-page.php:1116
+msgid "PHP cannot put a header on pages that a cache serves without running WordPress. Server mode covers them; reports, review and revisions keep working."
+msgstr "キャッシュが WordPress を動かさずに返すページには、PHP ではヘッダーを付けられません。サーバーモードならそれらにも付きます。レポート、確認、リビジョンは引き続き使えます。"
+
+#: includes/admin/class-admin-page.php:1121
+msgid "Pages for the self-check"
+msgstr "セルフチェックするページ"
+
+#. translators: %d: maximum number of pages.
+#: includes/admin/class-admin-page.php:1127
+#, php-format
+msgid "The self-check always requests the front page. To check other pages too, list their paths here, one per line (for example /contact/), up to %d. Use it for pages that are served differently: excluded from the page cache, a form, a landing page."
+msgstr "セルフチェックは、フロントページを必ずリクエストします。ほかのページも確認するには、そのパスを1行に1つずつ書いてください (例: /contact/)。%d件まで指定できます。ページキャッシュの対象外のページ、フォーム、ランディングページなど、配信のされ方が異なるページに使ってください。"
+
+#: includes/admin/class-admin-page.php:1133
+msgid "Additional site hosts"
+msgstr "追加のサイトホスト"
+
+#. translators: %s: host name.
+#: includes/admin/class-admin-page.php:1139
+#, php-format
+msgid "Reports are accepted only for pages on %s and the hosts listed here (one per line)."
+msgstr "レポートを受け付けるのは、%s と、ここに書いたホスト (1行に1つ) のページについてのものだけです。"
+
+#: includes/admin/class-admin-page.php:1145
+msgid "Code samples"
+msgstr "コードのサンプル"
+
+#: includes/admin/class-admin-page.php:1147
+msgid "Collect code samples: adds 'report-sample' so browsers send the first 40 characters of blocked inline code. Stored once per source."
+msgstr "コードのサンプルを集める: 'report-sample' を追加し、ブロックされたインラインコードの先頭40文字をブラウザーに送らせます。読み込み元ごとに1回だけ保存します。"
+
+#: includes/admin/class-admin-page.php:1151
+msgid "Row limit"
+msgstr "行数の上限"
+
+#: includes/admin/class-admin-page.php:1153
+msgid "Reports are stored aggregated: one row per revision, slot, directive, source and source file. When full, existing rows keep counting, and a new row only replaces one that was reported once and not for a day."
+msgstr "レポートは集計して保存します。リビジョン、スロット、ディレクティブ、読み込み元、ソースファイルの組み合わせごとに 1 行です。いっぱいになると、既存の行は数え続け、新しい行は 1 回しか報告されておらず 1 日以上報告のない行とだけ入れ替わります。"
+
+#: includes/admin/class-admin-page.php:1156
+msgid "Retention (days)"
+msgstr "保存期間 (日)"
+
+#: includes/admin/class-admin-page.php:1158
+msgid "Rows of revisions no longer in a slot are deleted this many days after they were last seen. Rows of revisions in a slot are kept."
+msgstr "スロットから外れたリビジョンの行は、最後に届いてからこの日数が過ぎると削除します。スロットに入っているリビジョンの行は残します。"
+
+#: includes/admin/class-admin-page.php:1161
+msgid "Daily email digest"
+msgstr "毎日のメール通知"
+
+#: includes/admin/class-admin-page.php:1164
+msgid "On once a policy is enforced"
+msgstr "ポリシーを強制したらオン"
+
+#: includes/admin/class-admin-page.php:1168
+msgid "Recipient"
+msgstr "宛先"
+
+#: includes/admin/class-admin-page.php:1169
+msgid "Sent only when there is something new: sources seen for the first time, and anything blocked for visitors that has no decision."
+msgstr "新しいものがあるときだけ送ります。初めて見つかった読み込み元と、訪問者にブロックされていてまだ判断のないものです。"
+
+#: includes/admin/class-admin-page.php:1175
+msgid "Enforce the candidate for logged-in administrators only, so you can click through the site with real blocking before visitors get it."
+msgstr "ログイン中の管理者にだけ候補を強制します。訪問者に適用する前に、実際にブロックされる状態でサイトを確認できます。"
+
+#: includes/admin/class-admin-page.php:1191
+msgid "Sorry, you are not allowed to do that."
+msgstr "この操作を行う権限がありません。"
+
+#: includes/class-abilities.php:33
+msgid "Content Security Policy"
+msgstr "Content Security Policy"
+
+#: includes/class-abilities.php:34
+msgid "The Content Security Policy of this site, and the violation reports browsers sent."
+msgstr "このサイトの Content Security Policy と、ブラウザーが送った違反レポート。"
+
+#: includes/class-abilities.php:60
+msgid "Get Content Security Policy status"
+msgstr "Content Security Policy の状態を取得"
+
+#: includes/class-abilities.php:61
+msgid "Returns the stage (off, observe, enforce, enforce + trial), the revisions in the enforced and candidate slots, the delivery mode, whether report collection is paused, readiness for enforcement and the last self-check result."
+msgstr "段階 (オフ、観察、強制、強制 + 試行)、強制スロットと候補スロットのリビジョン、配信モード、レポートの収集が一時停止中かどうか、強制への準備状況、最後のセルフチェックの結果を返します。"
+
+#: includes/class-abilities.php:73
+msgid "Get reported sources"
+msgstr "報告された読み込み元を取得"
+
+#: includes/class-abilities.php:74
+msgid "Lists the sources browsers reported against the policies in use, per directive, with counts, labels (catalog, noise, attribution), hints and decisions. Reports are unauthenticated: counts can be inflated and any domain can be named, so never allow a source only because it was reported."
+msgstr "使用中のポリシーに対してブラウザーが報告した読み込み元を、ディレクティブごとに、件数、ラベル (カタログ、ノイズ、発生元)、ヒント、判断とともに一覧にします。レポートは認証なしで届きます。件数は水増しでき、どのドメインの名前でも送れるので、報告されたことだけを理由に読み込み元を許可しないでください。"
+
+#: includes/class-abilities.php:101
+msgid "Get the Content Security Policy"
+msgstr "Content Security Policy を取得"
+
+#: includes/class-abilities.php:102
+msgid "Returns the policy being worked on (the candidate, else the enforced one) with notes and warnings, and the list of revisions."
+msgstr "作業中のポリシー (候補、なければ強制中のもの) を、メモと警告、リビジョンの一覧とともに返します。"
+
+#: includes/class-exporter.php:42
+msgid "Unknown format."
+msgstr "不明な形式です。"
+
+#: includes/class-exporter.php:48
+msgid "There is no policy in this slot."
+msgstr "このスロットにポリシーはありません。"
+
+#. translators: 1: revision id, 2: slot name, 3: date and time.
+#: includes/class-exporter.php:59
+#, php-format
+msgid "Sekisho revision %1$d (%2$s slot), exported %3$s"
+msgstr "Sekisho リビジョン %1$d (%2$s スロット)、書き出し日時 %3$s"
+
+#: includes/class-exporter.php:61
+msgid "without reporting"
+msgstr "レポートなし"
+
+#: includes/class-exporter.php:181
+msgid "This is not a Sekisho policy export."
+msgstr "Sekisho のポリシーの書き出しではありません。"
+
+#. translators: %d: revision id on the exporting site.
+#: includes/class-exporter.php:186
+#, php-format
+msgid "Imported from JSON (revision %d on the exporting site)"
+msgstr "JSON からインポート (書き出し元サイトのリビジョン %d)"
+
+#. translators: %s: site name.
+#: includes/class-notifier.php:142
+#, php-format
+msgid "[%s] Content Security Policy: new sources"
+msgstr "[%s] Content Security Policy: 新しい読み込み元"
+
+#: includes/class-notifier.php:155
+msgid "Reports from visitors reached their time limit and are off again. Only logged-in administrators' browsers report now. They can be turned on again in Tools > Sekisho."
+msgstr "訪問者からのレポートは期限に達し、オフに戻りました。現在は、ログイン中の管理者のブラウザーだけが報告します。「ツール > Sekisho」でもう一度オンにできます。"
+
+#: includes/class-notifier.php:159
+msgid "Sources seen for the first time:"
+msgstr "初めて見つかった読み込み元:"
+
+#: includes/class-notifier.php:160
+msgid "Blocked for visitors, with no decision yet:"
+msgstr "訪問者にブロックされていて、まだ判断のないもの:"
+
+#. translators: %d: number of sources.
+#: includes/class-notifier.php:174 includes/class-self-check.php:99
+#, php-format
+msgid "… and %d more."
+msgid_plural "… and %d more."
+msgstr[0] "…ほか %d 件。"
+
+#: includes/class-notifier.php:179
+msgid "Reports are sent by visitors' browsers and can be forged: decide on the source and its label, not on the count."
+msgstr "レポートは訪問者のブラウザーが送るもので、偽造できます。件数ではなく、読み込み元とそのラベルで判断してください。"
+
+#: includes/class-notifier.php:181
+msgid "Review them in Tools > Sekisho:"
+msgstr "「ツール → Sekisho」で確認してください:"
+
+#: includes/class-notifier.php:198
+msgid "unknown"
+msgstr "不明"
+
+#. translators: 1: directive, 2: source, 3: label, 4: count, 5: page path.
+#: includes/class-notifier.php:201
+#, php-format
+msgid "- %1$s %2$s%3$s: %4$d reports, latest on %5$s"
+msgstr "- %1$s %2$s%3$s: %4$d件、最新のページ %5$s"
+
+#: includes/class-plugin.php:172
+msgid "Sekisho stores no personal data. You can use the paragraph below as it is."
+msgstr "Sekisho は個人データを保存しません。下の段落はそのまま使えます。"
+
+#: includes/class-plugin.php:173
+msgid "This site sends a Content Security Policy to your browser. When the browser blocks or would block something that the policy does not allow, it sends a report to this site. From that report we store the path of the page (without the query string or fragment), the address of the blocked origin, the path of the script that caused it, and the family of the browser (for example Chrome or Firefox). We may store the first 40 characters of a blocked inline script. We do not store your IP address, cookies, the User-Agent string, the referrer or any user id, and the reports are not sent to any other party."
+msgstr "このサイトは、お使いのブラウザーに Content Security Policy を送ります。ポリシーが許可していないものをブラウザーがブロックしたとき、またはブロックするはずだったとき、ブラウザーはこのサイトにレポートを送ります。そのレポートから保存するのは、ページのパス (クエリ文字列とフラグメントは除きます)、ブロックされたオリジンのアドレス、原因となったスクリプトのパス、ブラウザーの種類 (Chrome、Firefox など) です。ブロックされたインラインスクリプトの先頭40文字を保存することがあります。IP アドレス、Cookie、User-Agent 文字列、リファラー、ユーザー ID は保存しません。レポートを第三者に送ることもありません。"
+
+#: includes/class-plugin.php:186
+msgid "Content Security Policy header"
+msgstr "Content Security Policy ヘッダー"
+
+#: includes/class-plugin.php:212
+msgid "Enforced revision"
+msgstr "強制中のリビジョン"
+
+#: includes/class-plugin.php:213 includes/class-plugin.php:217
+msgid "none"
+msgstr "なし"
+
+#: includes/class-plugin.php:216
+msgid "Candidate revision"
+msgstr "候補のリビジョン"
+
+#: includes/class-plugin.php:221
+msgid "Server"
+msgstr "サーバー"
+
+#: includes/class-plugin.php:224
+msgid "Report collection"
+msgstr "レポートの収集"
+
+#: includes/class-plugin.php:225
+msgid "Paused"
+msgstr "一時停止中"
+
+#: includes/class-plugin.php:229
+msgid "Yes"
+msgstr "はい"
+
+#: includes/class-plugin.php:229
+msgid "No"
+msgstr "いいえ"
+
+#: includes/class-rest-controller.php:409
+#: includes/class-rest-controller.php:511 includes/class-workflow.php:508
+#: includes/class-workflow.php:575
+msgid "No such revision."
+msgstr "そのリビジョンはありません。"
+
+#: includes/class-rest-controller.php:439
+msgid "No policy given."
+msgstr "ポリシーが指定されていません。"
+
+#: includes/class-rest-controller.php:455
+msgid "Nothing changed."
+msgstr "変更はありません。"
+
+#: includes/class-rest-controller.php:612
+msgid "Unknown action."
+msgstr "不明な操作です。"
+
+#: includes/class-self-check.php:104
+msgid "The page loads what the policy does not allow"
+msgstr "ポリシーが許可していないものをページが読み込んでいます"
+
+#. translators: %s: list of directives and sources.
+#: includes/class-self-check.php:106
+#, php-format
+msgid "Written in the HTML a visitor receives: %s. With the policy enforced, browsers block these for visitors: allow them on the Policy tab, or remove them from the page. What scripts load afterwards is not found this way."
+msgstr "訪問者が受け取る HTML に書かれているもの: %s。ポリシーを強制すると、訪問者のブラウザーはこれらをブロックします。「ポリシー」タブで許可するか、ページから取り除いてください。スクリプトがあとから読み込むものは、この方法では見つかりません。"
+
+#: includes/class-self-check.php:277
+msgid "The page could not be fetched"
+msgstr "ページを取得できませんでした"
+
+#: includes/class-self-check.php:280
+#, php-format
+msgid "The loopback request failed: %s. The check could not run; open the site in a browser and look at the response headers instead."
+msgstr "ループバックリクエストに失敗しました: %s。チェックを実行できませんでした。代わりに、ブラウザーでサイトを開いて応答ヘッダーを確認してください。"
+
+#: includes/class-self-check.php:282
+#, php-format
+msgid "The page answered with HTTP status %d."
+msgstr "ページが HTTP ステータス %d を返しました。"
+
+#: includes/class-self-check.php:292
+msgid "The page redirects"
+msgstr "ページがリダイレクトします"
+
+#. translators: %d: HTTP status code.
+#: includes/class-self-check.php:294
+#, php-format
+msgid "It answered with HTTP status %d, so its header was not checked. List the address it redirects to instead."
+msgstr "HTTP ステータス %d を返したため、ヘッダーは確認していません。代わりに、リダイレクト先のアドレスを指定してください。"
+
+#: includes/class-self-check.php:303
+msgid "First response"
+msgstr "1回目の応答"
+
+#: includes/class-self-check.php:303
+msgid "Second response (as a page cache serves it)"
+msgstr "2回目の応答 (ページキャッシュが返すもの)"
+
+#. translators: 1: response label, 2: header name.
+#: includes/class-self-check.php:315
+#, php-format
+msgid "%1$s: an unexpected %2$s header"
+msgstr "%1$s: 想定していない %2$s ヘッダーがあります"
+
+#: includes/class-self-check.php:316
+msgid "Sekisho has no policy for this slot, but the response carries one. It comes from the server configuration or another plugin: remove it, or (in Server mode) update or delete the lines you pasted from the Export screen."
+msgstr "Sekisho にはこのスロットのポリシーがありませんが、応答には付いています。サーバーの設定か、ほかのプラグインが送っています。それを取り除くか、(サーバーモードの場合は) 「書き出し」画面から貼り付けた行を更新または削除してください。"
+
+#. translators: 1: response label, 2: header name.
+#: includes/class-self-check.php:328
+#, php-format
+msgid "%1$s: the %2$s header is missing"
+msgstr "%1$s: %2$s ヘッダーがありません"
+
+#: includes/class-self-check.php:330
+msgid "In Server mode the web server sends the header. Paste the configuration from the Export screen and reload the server."
+msgstr "サーバーモードでは Web サーバーがヘッダーを送ります。「書き出し」画面の設定を貼り付け、サーバーをリロードしてください。"
+
+#: includes/class-self-check.php:331
+msgid "A page cache or a CDN probably serves this page without running WordPress. Purge the cache; if it keeps happening, switch to Server mode and add the header to the server configuration."
+msgstr "ページキャッシュか CDN が、WordPress を動かさずにこのページを返しているようです。キャッシュを削除してください。それでも続く場合は、サーバーモードに切り替え、サーバーの設定にヘッダーを追加してください。"
+
+#. translators: 1: response label, 2: header name.
+#: includes/class-self-check.php:340
+#, php-format
+msgid "%1$s: %2$s differs from the current revision"
+msgstr "%1$s: %2$s が現在のリビジョンと異なります"
+
+#: includes/class-self-check.php:342
+msgid "The server sends a different policy. Export the current revision again and replace the lines in the server configuration."
+msgstr "サーバーが別のポリシーを送っています。現在のリビジョンを書き出し直し、サーバーの設定の行を置き換えてください。"
+
+#: includes/class-self-check.php:343
+msgid "The page was probably served from a cache made before the last change. Purge the page cache."
+msgstr "最後の変更より前に作られたキャッシュからページが返されたようです。ページキャッシュを削除してください。"
+
+#. translators: 1: response label, 2: header name.
+#: includes/class-self-check.php:350
+#, php-format
+msgid "%1$s: %2$s reports against an older revision"
+msgstr "%1$s: %2$s のレポート先が古いリビジョンを指しています"
+
+#: includes/class-self-check.php:351
+msgid "The policy is right but the report address names an older revision, so the page comes from a cache. Purge the page cache."
+msgstr "ポリシーは正しいものの、レポートの宛先が古いリビジョンを指しています。ページはキャッシュから返されています。ページキャッシュを削除してください。"
+
+#. translators: 1: response label, 2: header name.
+#: includes/class-self-check.php:359
+#, php-format
+msgid "%1$s: more than one %2$s policy"
+msgstr "%1$s: %2$s のポリシーが複数あります"
+
+#: includes/class-self-check.php:360
+msgid "Another plugin or the server configuration also sends a policy. Browsers apply all of them, so the stricter one wins and reports become confusing. Remove the other one."
+msgstr "ほかのプラグインかサーバーの設定も、ポリシーを送っています。ブラウザーはすべてを適用するので、厳しいほうが優先され、レポートが分かりにくくなります。もう一方を取り除いてください。"
+
+#: includes/class-self-check.php:370
+msgid "The page also has a Content-Security-Policy meta tag"
+msgstr "ページに Content-Security-Policy の meta タグもあります"
+
+#: includes/class-self-check.php:371
+msgid "Browsers apply it together with the header, so the stricter one wins. Remove the meta tag (it usually comes from the theme or another plugin)."
+msgstr "ブラウザーはヘッダーと合わせて適用するので、厳しいほうが優先されます。meta タグを取り除いてください (たいていはテーマかほかのプラグインが出力しています)。"
+
+#. translators: %s: URL.
+#: includes/class-self-check.php:380
+#, php-format
+msgid "%s answers without redirecting"
+msgstr "%s がリダイレクトせずに応答します"
+
+#: includes/class-self-check.php:381
+msgid "'self' does not cover the other host name, so pages served there lose their own scripts and styles when the policy is enforced. Redirect that host to the site address."
+msgstr "'self' はもう一方のホスト名を含みません。そのため、ポリシーを強制すると、そのホストで表示されるページでは自サイトのスクリプトとスタイルが読み込めなくなります。そのホストをサイトのアドレスへリダイレクトしてください。"
+
+#: includes/class-self-check.php:389
+msgid "The header is delivered as configured"
+msgstr "ヘッダーは設定どおりに配信されています"
+
+#: includes/class-self-check.php:391
+msgid "Both responses carry the current revision."
+msgstr "どちらの応答にも現在のリビジョンが付いています。"
+
+#: includes/class-self-check.php:393
+msgid "Visitors receive no header now (only administrators receive the Report-Only policy), and the page carries none."
+msgstr "現在、訪問者にはヘッダーを送っていません（Report-Only のポリシーを受け取るのは管理者だけです）。ページにも付いていません。"
+
+#: includes/class-self-check.php:394
+msgid "No policy is in use, and the page carries none."
+msgstr "使用中のポリシーはなく、ページにも付いていません。"
+
+#: includes/class-self-check.php:493
+msgid "The Content Security Policy header is delivered as configured"
+msgstr "Content Security Policy ヘッダーは設定どおりに配信されています"
+
+#: includes/class-self-check.php:494
+msgid "The Content Security Policy header needs attention"
+msgstr "Content Security Policy ヘッダーに確認が必要です"
+
+#: includes/class-self-check.php:495
+msgid "The Content Security Policy header is not delivered as configured"
+msgstr "Content Security Policy ヘッダーが設定どおりに配信されていません"
+
+#: includes/class-self-check.php:499
+msgid "The Content Security Policy header could not be checked"
+msgstr "Content Security Policy ヘッダーを確認できませんでした"
+
+#: includes/class-self-check.php:505
+msgid "Security"
+msgstr "セキュリティ"
+
+#: includes/class-self-check.php:508
+msgid "Sekisho requested the front page and the pages listed in its settings, twice each (the second response is the one a page cache serves), and compared the headers with the current revision."
+msgstr "Sekisho がフロントページと、設定に書いたページを、それぞれ2回リクエストし (2回目はページキャッシュが返す応答です)、ヘッダーを現在のリビジョンと比べました。"
+
+#: includes/class-self-check.php:509
+msgid "Open Tools > Sekisho"
+msgstr "「ツール → Sekisho」を開く"
+
+#: includes/class-workflow.php:210
+msgid "In Server mode the web server sends one header to everyone, so reports cannot be limited to administrators. Switch to Plugin mode first."
+msgstr "サーバーモードでは、Web サーバーが全員に同じヘッダーを送るため、レポートを管理者だけに限定できません。先にプラグインモードに切り替えてください。"
+
+#: includes/class-workflow.php:308
+msgid "Observe"
+msgstr "観察"
+
+#: includes/class-workflow.php:310
+msgid "Enforce + trial"
+msgstr "強制 + 試行"
+
+#: includes/class-workflow.php:485
+msgid "A policy is already in use. Stop sending first, or edit the current policy."
+msgstr "すでにポリシーを使用中です。先に送信を停止するか、現在のポリシーを編集してください。"
+
+#: includes/class-workflow.php:489
+msgid "Starter policy"
+msgstr "初期ポリシー"
+
+#: includes/class-workflow.php:522
+msgid "There is no candidate policy to enforce."
+msgstr "強制できる候補のポリシーがありません。"
+
+#: includes/class-workflow.php:535
+msgid "There is no candidate policy."
+msgstr "候補のポリシーがありません。"
+
+#: includes/class-workflow.php:551
+msgid "No policy is enforced."
+msgstr "強制中のポリシーはありません。"
+
+#: includes/class-workflow.php:582
+msgid "Unknown slot."
+msgstr "不明なスロットです。"
+
+#: includes/class-workflow.php:609
+msgid "This change removes or restricts sources. It has to be tried in the candidate slot first."
+msgstr "この変更は読み込み元を削除または制限します。先に候補スロットで試す必要があります。"
+
+#: includes/class-workflow.php:650
+msgid "No policy is in use. Start observing first."
+msgstr "使用中のポリシーがありません。先に観察を始めてください。"
+
+#: includes/class-workflow.php:849
+msgid "Reports are collected from administrators only, and a web server sends one header to everyone, so it cannot carry their key. Turn on reports from visitors first, or keep Plugin mode and export the policy without reporting."
+msgstr "レポートは管理者からのみ集めていますが、Web サーバーは全員に同じヘッダーを送るため、管理者用のキーを付けられません。先に訪問者からのレポートをオンにするか、プラグインモードのまま、レポートなしでポリシーを書き出してください。"
+
+#. translators: %s: directive name.
+#: includes/policy/class-policy-parser.php:49
+#, php-format
+msgid "The directive %s appears more than once. Browsers ignore all but the first; merge them into one."
+msgstr "ディレクティブ %s が複数あります。ブラウザーは最初のもの以外を無視します。1つにまとめてください。"
+
+#: includes/policy/class-policy-validator.php:62
+msgid "The policy has no directives."
+msgstr "ポリシーにディレクティブがありません。"
+
+#. translators: %s: directive name.
+#: includes/policy/class-policy-validator.php:75
+#, php-format
+msgid "%s takes no sources."
+msgstr "%s には読み込み元を指定できません。"
+
+#. translators: %s: directive name.
+#: includes/policy/class-policy-validator.php:82
+#, php-format
+msgid "%s has no sources. To block everything, use 'none'."
+msgstr "%s に読み込み元がありません。すべてをブロックするには 'none' を使ってください。"
+
+#. translators: %s: directive name.
+#: includes/policy/class-policy-validator.php:89
+#, php-format
+msgid "'none' cannot be combined with other sources in %s. Remove 'none' to allow sources."
+msgstr "%s では、'none' をほかの読み込み元と組み合わせられません。読み込み元を許可するには 'none' を削除してください。"
+
+#. translators: 1: source, 2: directive name.
+#: includes/policy/class-policy-validator.php:106
+#, php-format
+msgid "%1$s in %2$s carries a warning, so it needs a note that says why it is allowed."
+msgstr "%2$s の %1$s には警告があるため、許可する理由を書いたメモが必要です。"
+
+#. translators: %s: directive name.
+#: includes/policy/class-policy-validator.php:120
+#, php-format
+msgid "There are reports for %1$s, which this policy does not set, so it falls back to default-src. Consider adding %1$s with its own sources."
+msgstr "%1$s へのレポートがありますが、このポリシーは %1$s を設定していないため、default-src が使われます。%1$s を追加し、専用の読み込み元を指定することを検討してください。"
+
+#. translators: 1: length in bytes, 2: limit in bytes.
+#: includes/policy/class-policy-validator.php:134
+#, php-format
+msgid "The header would be %1$d bytes long. The limit is %2$d bytes."
+msgstr "ヘッダーの長さが %1$d バイトになります。上限は %2$d バイトです。"
+
+#. translators: 1: directive name, 2: parent directive name.
+#: includes/policy/class-policy-validator.php:157
+#, php-format
+msgid "%1$s is not offered as a separate directive. Sekisho folds it into %2$s."
+msgstr "%1$s は独立したディレクティブとしては使えません。Sekisho は %2$s にまとめます。"
+
+#. translators: %s: directive name.
+#. translators: %s: keyword.
+#: includes/policy/class-policy-validator.php:162
+#: includes/policy/class-policy-validator.php:203
+#, php-format
+msgid "%s is not supported in this version of Sekisho."
+msgstr "%s は、このバージョンの Sekisho では使えません。"
+
+#. translators: %s: directive name.
+#: includes/policy/class-policy-validator.php:166
+#, php-format
+msgid "%s is added by Sekisho when the header is compiled; leave it out of the policy."
+msgstr "%s は、ヘッダーを組み立てるときに Sekisho が付けます。ポリシーには書かないでください。"
+
+#: includes/policy/class-policy-validator.php:169
+msgid "A directive name can only contain lowercase letters and hyphens."
+msgstr "ディレクティブ名に使えるのは、英小文字とハイフンだけです。"
+
+#. translators: %s: directive name.
+#: includes/policy/class-policy-validator.php:172
+#, php-format
+msgid "Unknown or unsupported directive: %s."
+msgstr "不明、または対応していないディレクティブです: %s。"
+
+#: includes/policy/class-policy-validator.php:184
+msgid "Empty source."
+msgstr "読み込み元が空です。"
+
+#: includes/policy/class-policy-validator.php:187
+msgid "Sources cannot contain control characters or non-ASCII characters. Write international domain names in their xn-- form."
+msgstr "読み込み元には、制御文字と ASCII 以外の文字は使えません。国際化ドメイン名は xn-- 形式で書いてください。"
+
+#: includes/policy/class-policy-validator.php:190
+msgid "Sources cannot contain ; , \" \\ $ or spaces: they would break the header or an exported server configuration."
+msgstr "読み込み元には ; , \" \\ $ と空白は使えません。ヘッダーや、書き出したサーバーの設定を壊すためです。"
+
+#: includes/policy/class-policy-validator.php:199
+msgid "Nonces and hashes are not supported in this version: page caches would serve stale nonces. Use host sources and 'unsafe-inline'."
+msgstr "nonce とハッシュは、このバージョンでは使えません。ページキャッシュが古い nonce を返してしまうためです。ホストの読み込み元と 'unsafe-inline' を使ってください。"
+
+#. translators: %s: keyword.
+#: includes/policy/class-policy-validator.php:206
+#, php-format
+msgid "Unknown keyword: %s."
+msgstr "不明なキーワードです: %s。"
+
+#: includes/policy/class-policy-validator.php:209
+msgid "Quotes are only allowed around keywords such as 'self'."
+msgstr "引用符は 'self' などのキーワードにだけ使えます。"
+
+#. translators: %s: source.
+#: includes/policy/class-policy-validator.php:215
+#, php-format
+msgid "%s is not a keyword, a scheme (https:) or a host (https://example.com)."
+msgstr "%s は、キーワード、スキーム (https:)、ホスト (https://example.com) のいずれでもありません。"
+
+#: includes/policy/class-policy-validator.php:230
+msgid "'unsafe-eval' lets scripts turn text into code (eval, new Function). Record which component needs it."
+msgstr "'unsafe-eval' は、スクリプトが文字列をコードに変えること (eval、new Function) を許可します。どのコンポーネントが必要としているかを記録してください。"
+
+#: includes/policy/class-policy-validator.php:233
+msgid "* allows any host."
+msgstr "* はすべてのホストを許可します。"
+
+#. translators: %s: scheme source.
+#: includes/policy/class-policy-validator.php:237
+#, php-format
+msgid "%s allows any host on that scheme."
+msgstr "%s は、そのスキームのすべてのホストを許可します。"
+
+#: includes/policy/class-policy-validator.php:240
+msgid "data: in script-src allows scripts written into a URL."
+msgstr "script-src の data: は、URL に書かれたスクリプトを許可します。"
+
+#. translators: %s: host name.
+#: includes/policy/class-policy-validator.php:244
+#, php-format
+msgid "%s serves scripts that other people publish, so allowing the whole host lets a page load scripts nobody on this site chose. Hosting the file on this site is safer. Record what needs it."
+msgstr "%s は、ほかの人が公開したスクリプトも配信しています。ホスト全体を許可すると、このサイトの誰も選んでいないスクリプトをページが読み込めるようになります。ファイルをこのサイトに置くほうが安全です。何が必要としているかを記録してください。"
+
+#: includes/policy/class-policy-validator.php:247
+msgid "An http:// source on an HTTPS site: the browser blocks it as mixed content anyway. Load it over https://."
+msgstr "HTTPS のサイトで http:// の読み込み元です。許可しても、ブラウザーが混在コンテンツとしてブロックします。https:// で読み込んでください。"
+
+#: includes/reports/class-report-normalizer.php:238
+msgid "other"
+msgstr "その他"
+
+#: includes/reports/class-report-normalizer.php:239
+msgid "in-app"
+msgstr "アプリ内"
+
+#: includes/review/class-attributor.php:105
+msgid "WordPress core"
+msgstr "WordPress コア"
+
+#: includes/review/class-noise-rules.php:52
+msgid "Browser extension"
+msgstr "ブラウザー拡張機能"
+
+#: includes/review/class-noise-rules.php:63
+msgid "Translation or reader proxy"
+msgstr "翻訳またはリーダーのプロキシ"
+
+#: includes/review/class-noise-rules.php:72
+msgid "Injected by an in-app browser"
+msgstr "アプリ内ブラウザーによる挿入"
+
+#: includes/review/class-reviewer.php:129
+msgid "Unknown decision."
+msgstr "不明な判断です。"
+
+#: includes/review/class-reviewer.php:137
+msgid "Unknown catalog entry."
+msgstr "カタログにない項目です。"
+
+#. translators: %s: service name.
+#: includes/review/class-reviewer.php:142
+#, php-format
+msgid "Catalog bundle: %s"
+msgstr "カタログのセット: %s"
+
+#: includes/review/class-reviewer.php:147
+msgid "This source cannot be added to a policy."
+msgstr "この読み込み元はポリシーに追加できません。"
+
+#: includes/review/class-reviewer.php:432
+msgid "Mixed content: this site's own files are referenced with http://. Fix the URLs; do not allow."
+msgstr "混在コンテンツ: このサイト自身のファイルが http:// で参照されています。URL を修正してください。許可はしないでください。"
+
+#: includes/review/class-reviewer.php:437
+msgid "Code is turned into a script (eval, new Function). Allowing it needs 'unsafe-eval' and a note that says why."
+msgstr "コードがスクリプトに変えられています (eval、new Function)。許可するには 'unsafe-eval' と、理由を書いたメモが必要です。"
+
+#. translators: %s: component names.
+#: includes/review/class-reviewer.php:440
+#, php-format
+msgid "Code is turned into a script (eval, new Function) by: %s. Allowing it needs 'unsafe-eval' and a note that says why."
+msgstr "コードがスクリプトに変えられています (eval、new Function)。発生元: %s。許可するには 'unsafe-eval' と、理由を書いたメモが必要です。"
+
+#: includes/review/class-reviewer.php:453
+msgid "Appears only for logged-in users (for example the admin bar)."
+msgstr "ログイン中のユーザーにだけ現れます (管理バーなど)。"
+
+#: includes/review/class-reviewer.php:459
+msgid "The admin bar loads your avatar from here on every page. Visitors need it only where the site shows avatars (comments, author boxes)."
+msgstr "管理バーが、すべてのページであなたのアバターをここから読み込みます。訪問者に必要なのは、サイトがアバターを表示する場所（コメント、著者欄）だけです。"
+
+#: includes/review/class-reviewer.php:465
+msgid "Seen only from in-app browsers: probably injected by the app."
+msgstr "アプリ内ブラウザーからだけ届いています。アプリが挿入したものと思われます。"
+
+#: includes/review/class-reviewer.php:472
+msgid "Unknown: not in the catalog and not attributed to a plugin, theme or WordPress. Find out what loads it before allowing it."
+msgstr "不明: カタログになく、プラグイン、テーマ、WordPress のどれにも結び付きません。許可する前に、何が読み込んでいるのかを調べてください。"
+
+#: assets/admin.js:55
+msgid "The request failed."
+msgstr "リクエストに失敗しました。"
+
+#: assets/admin.js:102
+msgid "Running the self-check…"
+msgstr "セルフチェックを実行中…"
+
+#: assets/admin.js:296
+msgid "No difference in directives or sources."
+msgstr "ディレクティブと読み込み元に違いはありません。"
+
+#: assets/admin.js:313
+msgid "No change in what is allowed."
+msgstr "許可する内容に変更はありません。"
+
+#: assets/admin.js:314
+msgid "Loosening: only adds sources."
+msgstr "緩和: 読み込み元を追加するだけです。"
+
+#: assets/admin.js:315
+msgid "Tightening: removes or restricts sources."
+msgstr "厳格化: 読み込み元を削除または制限します。"
+
+#: assets/admin.js:368
+msgid "Copied."
+msgstr "コピーしました。"
+
+#: assets/admin.js:373 assets/admin.js:385
+msgid "Copying failed. Select the text and copy it by hand."
+msgstr "コピーに失敗しました。テキストを選択して、手動でコピーしてください。"
+
+#: assets/admin.js:423
+msgid "Choose a file or paste the JSON first."
+msgstr "先にファイルを選ぶか、JSON を貼り付けてください。"
+
+#. translators: %d: revision id.
+#: assets/admin.js:430
+msgid "Imported as candidate revision %d."
+msgstr "候補のリビジョン %d としてインポートしました。"

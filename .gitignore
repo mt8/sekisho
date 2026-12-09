@@ -1,0 +1,20 @@
+# Dependencies (release zips are built without them; the plugin has no runtime deps)
+vendor/
+node_modules/
+
+# wp-env
+.wp-env.override.json
+debug.log
+db.sql
+
+# Tests
+.phpunit.result.cache
+test-results/
+playwright-report/
+blob-report/
+tests/e2e/.auth/
+
+# Build
+build/
+*.zip
+/artifacts/

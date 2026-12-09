@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<ruleset name="Sekisho">
+	<description>Coding standards for Sekisho</description>
+
+	<file>./sekisho.php</file>
+	<file>./uninstall.php</file>
+	<file>./includes/</file>
+
+	<exclude-pattern>./vendor/*</exclude-pattern>
+	<exclude-pattern>./node_modules/*</exclude-pattern>
+	<exclude-pattern>./tests/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+
+	<rule ref="WordPress"/>
+
+	<rule ref="PHPCompatibilityWP"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<config name="text_domain" value="sekisho"/>
+	<config name="minimum_wp_version" value="7.0"/>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="sekisho"/>
+				<element value="MT8\Sekisho"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

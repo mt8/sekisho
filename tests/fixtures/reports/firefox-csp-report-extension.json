@@ -1,0 +1,1 @@
+{"csp-report":{"blocked-uri":"moz-extension","document-uri":"https://example.com/","original-policy":"default-src 'self'","referrer":"","violated-directive":"script-src-elem"}}

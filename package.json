@@ -1,0 +1,25 @@
+{
+	"name": "sekisho",
+	"private": true,
+	"description": "Development tooling for the Sekisho WordPress plugin (no build step).",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"prepare": "husky",
+		"env": "wp-env",
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"test:integration": "wp-env run tests-cli --env-cwd=wp-content/plugins/sekisho vendor/bin/phpunit --testsuite integration --bootstrap=tests/phpunit/bootstrap.php",
+		"test:e2e": "playwright test",
+		"test:e2e:ui": "playwright test --ui"
+	},
+	"lint-staged": {
+		"*.php": "composer run phpcs --"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.49.0",
+		"@wordpress/e2e-test-utils-playwright": "^1.15.0",
+		"@wordpress/env": "^10.15.0",
+		"husky": "^9.1.7",
+		"lint-staged": "^15.2.10"
+	}
+}

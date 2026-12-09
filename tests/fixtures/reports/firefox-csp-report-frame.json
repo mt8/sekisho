@@ -1,0 +1,1 @@
+{"csp-report":{"blocked-uri":"https://player.vimeo.com/video/123456","column-number":1,"document-uri":"https://example.com/video/","line-number":1,"original-policy":"default-src 'self'; frame-src 'self'; report-uri https://example.com/?sekisho-report=1&rev=3&slot=r&ctx=u","referrer":"","source-file":"https://example.com/video/","violated-directive":"frame-src"}}

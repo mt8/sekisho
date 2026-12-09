@@ -1,0 +1,95 @@
+/* Colors follow the WordPress admin palette. State is always written as text as well. */
+
+.sekisho-wrap .sekisho-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	padding: 4px 16px 12px;
+	margin: 16px 0;
+	max-width: 1200px;
+}
+.sekisho-wrap .notice.inline { margin: 12px 0; max-width: 1200px; }
+.sekisho-message:empty { display: none; }
+.sekisho-message { margin: 12px 0; }
+
+.sekisho-stage { font-weight: 600; }
+.sekisho-stage-off { color: #50575e; }
+.sekisho-stage-observe { color: #0a4b78; }
+.sekisho-stage-enforce,
+.sekisho-stage-trial { color: #005c12; }
+
+.sekisho-steps { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 8px 0 16px; padding: 0; }
+.sekisho-steps li { margin: 0; padding: 4px 12px; border: 1px solid #dcdcde; background: #f6f7f7; }
+.sekisho-steps li + li::before { content: "\2192"; margin-right: 8px; color: #646970; }
+.sekisho-steps .sekisho-step-current { border-color: #2271b1; background: #f0f6fc; font-weight: 600; }
+
+.sekisho-kv { max-width: 760px; }
+.sekisho-kv th { width: 50%; }
+.sekisho-actions .button { margin: 0 4px 4px 0; }
+
+.sekisho-tag,
+.sekisho-label,
+.sekisho-status,
+.sekisho-decision {
+	display: inline-block;
+	padding: 0 6px;
+	border: 1px solid #c3c4c7;
+	border-radius: 2px;
+	font-size: 12px;
+	line-height: 18px;
+	background: #f6f7f7;
+	color: #1d2327;
+	white-space: nowrap;
+}
+.sekisho-good { background: #edfaef; border-color: #68de7c; color: #005c12; }
+.sekisho-recommended { background: #fcf9e8; border-color: #f0c33c; color: #614200; }
+.sekisho-critical { background: #fcf0f1; border-color: #f86368; color: #8a2424; }
+.sekisho-info { background: #f0f6fc; border-color: #72aee6; color: #0a4b78; }
+.sekisho-label-catalog { background: #f0f6fc; border-color: #72aee6; color: #0a4b78; }
+.sekisho-label-attribution { background: #f6f7f7; }
+.sekisho-label-noise { color: #50575e; font-style: italic; }
+.sekisho-label-unknown { background: #fcf0f1; border-color: #f86368; color: #8a2424; font-weight: 600; }
+.sekisho-decision-allow { background: #edfaef; border-color: #68de7c; color: #005c12; }
+.sekisho-decision-ignore { color: #50575e; }
+.sekisho-decision-fix { background: #fcf9e8; border-color: #f0c33c; color: #614200; }
+
+.sekisho-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 12px 0; }
+.sekisho-sources td { vertical-align: top; }
+.sekisho-sources th { white-space: nowrap; }
+.sekisho-sources .sekisho-source { font-weight: 600; word-break: break-all; }
+.sekisho-labels { margin-top: 4px; }
+.sekisho-hints { margin: 4px 0 0 16px; list-style: disc; color: #50575e; }
+.sekisho-hints li { margin: 0; }
+.sekisho-sample code { word-break: break-all; }
+.sekisho-decide { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+.sekisho-decide .sekisho-note { width: 100%; }
+.sekisho-older > summary { cursor: pointer; color: #2271b1; margin: 16px 0 8px; }
+
+.sekisho-directive { border: 1px solid #dcdcde; padding: 4px 12px 8px; margin: 0 0 12px; }
+.sekisho-directive legend { padding: 0 4px; }
+.sekisho-directive legend .button-link { margin-left: 8px; }
+.sekisho-source-list td { vertical-align: top; }
+.sekisho-source-list .sekisho-source-value { width: 100%; max-width: 28em; }
+.sekisho-meta { color: #646970; }
+.sekisho-view-switch .button[aria-pressed="true"] { background: #f0f0f1; border-color: #8c8f94; box-shadow: inset 0 2px 5px -3px rgba(0, 0, 0, .5); }
+.sekisho-errors:empty { display: none; }
+.sekisho-errors { margin: 8px 0; padding: 8px 12px; border-left: 4px solid #d63638; background: #fcf0f1; }
+.sekisho-errors ul { margin: 0 0 0 16px; list-style: disc; }
+
+.sekisho-code {
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	padding: 12px;
+	white-space: pre-wrap;
+	word-break: break-all;
+	max-height: 420px;
+	overflow: auto;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+}
+.sekisho-export-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 12px 0; }
+
+.sekisho-diff-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sekisho-diff ins { background: #edfaef; color: #005c12; text-decoration: none; }
+.sekisho-diff del { background: #fcf0f1; color: #8a2424; }
+.sekisho-check { margin-left: 0; }
+.sekisho-check li { margin-bottom: 6px; }

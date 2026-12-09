@@ -1,0 +1,25 @@
+{
+	"core": "WordPress/WordPress#7.1.5",
+	"plugins": [ "." ],
+	"phpVersion": "8.3",
+	"config": {
+		"WP_DEBUG": true,
+		"WP_DEBUG_LOG": true,
+		"WP_DEBUG_DISPLAY": true,
+		"SCRIPT_DEBUG": true
+	},
+	"mappings": {
+		"wp-content/debug.log": "./debug.log",
+		"wp-content/mu-plugins/sekisho-dev-loopback.php": "./tests/wp-env/loopback.php"
+	},
+	"env": {
+		"tests": {
+			"plugins": [ ".", "./tests/e2e/fixtures/sekisho-e2e-fixture" ],
+			"config": {
+				"WP_DEBUG": true,
+				"WP_DEBUG_LOG": true,
+				"WP_DEBUG_DISPLAY": false
+			}
+		}
+	}
+}

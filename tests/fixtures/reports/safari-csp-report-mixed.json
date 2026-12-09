@@ -1,0 +1,1 @@
+{"csp-report":{"document-uri":"https://example.com/news/2026/","referrer":"","violated-directive":"img-src 'self' data:","effective-directive":"img-src","original-policy":"default-src 'self'; img-src 'self' data:","blocked-uri":"http://example.com/wp-content/uploads/2020/01/photo.jpg","status-code":0}}

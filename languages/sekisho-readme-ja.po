@@ -1,0 +1,260 @@
+# Translation of Plugins - Sekisho – CSP Monitor and Manager - Stable Readme (latest release) in Japanese
+# This file is distributed under the same license as the Plugins - Sekisho – CSP Monitor and Manager - Stable Readme (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-12-08 08:15:29+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: GlotPress/4.1.0\n"
+"Language: ja_JP\n"
+"Project-Id-Version: Plugins - Sekisho – CSP Monitor and Manager - Stable Readme (latest release)\n"
+
+
+#. Plugin name.
+#, gp-priority: high
+msgid "Sekisho – CSP Monitor and Manager"
+msgstr "Sekisho – CSP Monitor and Manager"
+
+#. Short description.
+#, gp-priority: high
+msgid "Introduce a Content Security Policy without breaking your site: observe, review the reports on your own site, enforce in safe steps, and export the header."
+msgstr "サイトを壊さずに Content Security Policy を導入できます。観察し、レポートを自分のサイトで確認し、安全な手順で強制に移り、ヘッダーを書き出せます。"
+
+#. Found in description paragraph.
+msgid "Sekisho (\"checkpoint\" in Japanese, after the inspection posts on the old highways) helps you introduce a Content Security Policy (CSP) on a WordPress site and keep it correct afterwards. It covers the work that is otherwise done by hand with <code>.htaccess</code>, a receiving script and <code>grep</code>:"
+msgstr "Sekisho (関所。昔の街道で通行を改めた場所にちなんだ名前です) は、WordPress サイトに Content Security Policy (CSP) を導入し、その後も正しく保つためのプラグインです。<code>.htaccess</code>、受信スクリプト、<code>grep</code> を使って手作業で行ってきた作業をまとめて扱います。"
+
+#. Found in description list item.
+msgid "<strong>Monitor</strong>: send the policy in Report-Only mode and receive the browsers' violation reports on the site itself."
+msgstr "<strong>監視</strong>: ポリシーを Report-Only モードで送り、ブラウザーからの違反レポートをサイト自身で受け取ります。"
+
+#. Found in description list item.
+msgid "<strong>Record</strong>: store the reports aggregated by source, and keep every policy change as a revision with who, when and why."
+msgstr "<strong>記録</strong>: レポートを読み込み元ごとに集計して保存し、ポリシーの変更をすべて、誰が、いつ、なぜ行ったかとともにリビジョンとして残します。"
+
+#. Found in description list item.
+msgid "<strong>Operate</strong>: review each source (allow / ignore / fix), move from Report-Only to enforcement in safe steps, try later changes before they apply, notice new sources, and roll back."
+msgstr "<strong>運用</strong>: 読み込み元を1つずつ確認し (許可 / 無視 / 要修正)、Report-Only から強制へ安全な手順で移り、その後の変更は反映前に試し、新しい読み込み元に気づき、巻き戻せます。"
+
+#. Found in description paragraph.
+msgid "<strong>Enforcing a policy can break parts of your site. Observe first, and keep the plugin's off switch in mind.</strong>"
+msgstr "<strong>ポリシーを強制すると、サイトの一部が動かなくなることがあります。まず観察し、プラグインの停止方法を覚えておいてください。</strong>"
+
+#. Found in description header.
+msgid "What the policy protects, and what it does not"
+msgstr "このポリシーが守るもの、守らないもの"
+
+#. Found in description paragraph.
+msgid "The policy keeps <code>'unsafe-inline'</code> in <code>script-src</code> and <code>style-src</code>, because WordPress core, themes and plugins print inline scripts and styles everywhere, and nonces do not survive page caches. So <strong>it does not stop injected inline scripts</strong>. What it does:"
+msgstr "このポリシーは <code>script-src</code> と <code>style-src</code> に <code>'unsafe-inline'</code> を残します。WordPress コア、テーマ、プラグインがインラインのスクリプトとスタイルをあらゆる場所に出力し、nonce はページキャッシュと両立しないためです。そのため、<strong>注入されたインラインスクリプトは止められません</strong>。できることは次のとおりです。"
+
+#. Found in description list item.
+msgid "Blocks and reports scripts, frames, connections, fonts and images from origins nobody approved (the typical shape of a card skimmer or an injected third-party tag)."
+msgstr "誰も承認していないオリジンからのスクリプト、フレーム、接続、フォント、画像をブロックし、報告します (カード情報を盗むスクリプトや、挿入された外部タグの典型的な形です)。"
+
+#. Found in description list item.
+msgid "Restricts <code>base-uri</code>, <code>form-action</code>, <code>frame-ancestors</code> and <code>object-src</code>."
+msgstr "<code>base-uri</code>、<code>form-action</code>、<code>frame-ancestors</code>、<code>object-src</code> を制限します。"
+
+#. Found in description list item.
+msgid "Keeps a continuous record of what the site loads, which shows tampering and forgotten third-party tags."
+msgstr "サイトが何を読み込んでいるかを継続して記録します。改ざんや、忘れられた外部タグが分かります。"
+
+#. Found in description paragraph.
+msgid "Removing <code>'unsafe-inline'</code> (nonces and hashes) is the main item on the roadmap."
+msgstr "<code>'unsafe-inline'</code> を外すこと (nonce とハッシュ) が、今後の主な予定です。"
+
+#. Found in description header.
+msgid "How it works"
+msgstr "使い方の流れ"
+
+#. Found in description list item.
+msgid "<strong>Start observing</strong>: a starter policy that allows only the site itself is sent as <code>Content-Security-Policy-Report-Only</code>. Nothing is blocked; every outside source shows up in the reports. Only logged-in administrators receive it and report: use your site while logged in as a visitor would, including sending forms and going through the checkout. The self-check also reads your pages as a visitor and lists what they load that the policy does not allow, such as analytics that is left out for administrators."
+msgstr "<strong>観察を始める</strong>: サイト自身だけを許可する初期ポリシーを、<code>Content-Security-Policy-Report-Only</code> として送ります。何もブロックしません。外部の読み込み元はすべてレポートに現れます。ポリシーを受け取って報告するのは、ログイン中の管理者だけです。ログインしたまま、フォームの送信や購入手続きも含めて、訪問者と同じようにサイトを使ってください。セルフチェックは、訪問者としてページを読み、ポリシーが許可していない読み込み元も一覧にします。管理者には出力されないアクセス解析なども見つかります。"
+
+#. Found in description list item.
+msgid "<strong>Review</strong> each reported source on Tools &gt; Sekisho &gt; Reports. Sources are labeled from a bundled catalog of known services (Google Fonts, Google Analytics / Tag Manager, Google Maps, YouTube, Vimeo, Gravatar, reCAPTCHA, Cloudflare Turnstile, common CDNs and more), as noise (browser extensions, in-app browsers, translation proxies), or by the plugin, theme or core file that caused them. Unknown sources are shown first. Allowing a known service offers its whole bundle of sources."
+msgstr "報告された読み込み元を、「ツール → Sekisho → レポート」で1つずつ<strong>確認</strong>します。読み込み元には、同梱している既知のサービスのカタログ (Google Fonts、Google Analytics / Tag Manager、Google Maps、YouTube、Vimeo、Gravatar、reCAPTCHA、Cloudflare Turnstile、主な CDN など)、ノイズ (ブラウザー拡張機能、アプリ内ブラウザー、翻訳プロキシ)、または原因となったプラグイン、テーマ、コアのファイルからラベルが付きます。不明な読み込み元は先頭に表示します。既知のサービスを許可するときは、そのサービスに必要な読み込み元をまとめて提示します。"
+
+#. Found in description list item.
+msgid "<strong>Reports from visitors</strong> are an option, off by default, for 24 hours, 3 days or 7 days; then they switch off by themselves. Turn them on to also see pages you did not open and what an enforced policy blocks for visitors; the price is that anyone can then send forged reports (see &#8220;The report endpoint&#8221;)."
+msgstr "<strong>訪問者からのレポート</strong>は任意の機能で、既定ではオフです。オンにできるのは 24 時間、3 日、7 日のいずれかで、時間が来ると自動でオフになります。オンにすると、自分が開かなかったページや、強制中のポリシーが訪問者に対してブロックしたものも分かります。代わりに、誰でも偽のレポートを送れるようになります (「レポートの受け口」を参照)。"
+
+#. Found in description list item.
+msgid "<strong>Enforce</strong> when nothing new has appeared for a while. The Overview shows days observed, days without a new source, sources still undecided and the self-check result."
+msgstr "しばらく新しいものが現れなくなったら<strong>強制</strong>します。「概要」に、観察した日数、新しい読み込み元が現れていない日数、まだ判断していない読み込み元、セルフチェックの結果を表示します。"
+
+#. Found in description list item.
+msgid "<strong>Change while enforcing</strong>: adding a source applies at once; removing one is tried in Report-Only mode next to the enforced policy first, then promoted or discarded."
+msgstr "<strong>強制中の変更</strong>: 読み込み元の追加はすぐに反映されます。削除は、まず強制中のポリシーの横で Report-Only モードで試し、そのあと昇格するか破棄します。"
+
+#. Found in description list item.
+msgid "<strong>Roll back</strong> to any of the last 20 revisions, or go back to Observe or Off in one click."
+msgstr "直近20件のどのリビジョンにも<strong>巻き戻せます</strong>。観察やオフにも1クリックで戻せます。"
+
+#. Found in description paragraph.
+msgid "Optionally, an <strong>administrator preview</strong> enforces the candidate policy only for you, so you can click through the site with real blocking before visitors get it."
+msgstr "任意で、<strong>管理者プレビュー</strong>を使うと、候補のポリシーをあなたにだけ強制できます。訪問者に適用する前に、実際にブロックされる状態でサイトを確認できます。"
+
+#. Found in description header.
+msgid "Delivery: plugin or server"
+msgstr "配信: プラグインまたはサーバー"
+
+#. Found in description paragraph.
+msgid "By default Sekisho sends the header from PHP on front-end pages. Pages that a cache serves without running WordPress never get a header from PHP, so the <strong>Export</strong> screen generates the configuration for Apache (<code>.htaccess</code>), nginx or a plain header, for you to paste into the server configuration (Server mode). Sekisho never writes server configuration files itself."
+msgstr "初期設定では、Sekisho がフロントエンドのページに PHP からヘッダーを送ります。キャッシュが WordPress を動かさずに返すページには、PHP からヘッダーを付けられません。そのため<strong>「書き出し」</strong>画面で、Apache (<code>.htaccess</code>)、nginx、またはヘッダーのみの設定を生成し、サーバーの設定に貼り付けられるようにしています (サーバーモード)。Sekisho がサーバーの設定ファイルを書き換えることはありません。"
+
+#. Found in description paragraph.
+msgid "Exporting <strong>without</strong> the reporting directives is the \"graduation\" export: the header stays in the server configuration and Sekisho can be deactivated and deleted, leaving no dependency behind."
+msgstr "レポート用のディレクティブを<strong>付けずに</strong>書き出すのが「卒業」の書き出しです。ヘッダーはサーバーの設定に残り、Sekisho は無効化して削除できます。依存は残りません。"
+
+#. Found in description paragraph.
+msgid "A JSON export carries the policy, the notes and your decisions from staging to production; it is imported as a new candidate (Report-Only) revision, never enforced directly."
+msgstr "JSON の書き出しは、ポリシー、メモ、判断をステージングから本番へ運びます。新しい候補 (Report-Only) のリビジョンとしてインポートされ、直接強制されることはありません。"
+
+#. Found in description header.
+msgid "The report endpoint"
+msgstr "レポートの受け口"
+
+#. Found in description paragraph.
+msgid "Browsers send reports to <code>https://your-site/?sekisho-report=1&amp;rev=…&amp;slot=…&amp;ctx=…</code> (a query-string URL, so it works with every permalink setting). It is handled very early, before the theme loads, and always answers <code>204 No Content</code>."
+msgstr "ブラウザーはレポートを <code>https://your-site/?sekisho-report=1&amp;rev=…&amp;slot=…&amp;ctx=…</code> に送ります (クエリ文字列の URL なので、どのパーマリンク設定でも動きます)。テーマを読み込む前のごく早い段階で処理し、常に <code>204 No Content</code> を返します。"
+
+#. Found in description list item.
+msgid "Accepted: <code>POST</code> only, <code>application/csp-report</code>, <code>application/reports+json</code> or <code>application/json</code>, at most 64 KB and 20 reports per request, only for a revision Sekisho knows and only for pages on this site's host (and hosts you add in the settings). Everything else is dropped."
+msgstr "受け付けるもの: <code>POST</code> のみ。<code>application/csp-report</code>、<code>application/reports+json</code>、<code>application/json</code>。1リクエストにつき64 KB、20件まで。Sekisho が把握しているリビジョンへのもので、このサイトのホスト (と、設定で追加したホスト) のページについてのものだけです。それ以外はすべて破棄します。"
+
+#. Found in description list item.
+msgid "Stored, aggregated (one row per revision, slot, directive, source and source file, with a count): the path of the page (without query string or fragment), the blocked origin (or a keyword such as <code>inline</code> or <code>eval</code>), the path of the script that caused it, the browser family, whether it came from a logged-in user's page, and optionally the first 40 characters of blocked inline code."
+msgstr "集計して保存するもの (リビジョン、スロット、ディレクティブ、読み込み元、発生元ファイルの組み合わせごとに1行と、その件数): ページのパス (クエリ文字列とフラグメントは除きます)、ブロックされたオリジン (または <code>inline</code>、<code>eval</code> などのキーワード)、原因となったスクリプトのパス、ブラウザーの種類、ログイン中のユーザーのページから届いたかどうか、任意で、ブロックされたインラインコードの先頭40文字。"
+
+#. Found in description list item.
+msgid "Not stored: IP addresses, cookies, the User-Agent string, the referrer, query strings, fragments, user ids."
+msgstr "保存しないもの: IP アドレス、Cookie、User-Agent 文字列、リファラー、クエリ文字列、フラグメント、ユーザー ID。"
+
+#. Found in description list item.
+msgid "Limited: 5,000 rows by default; when full, existing rows keep counting and a new row only replaces one that was reported once and not for a day. Rows of old revisions are deleted 30 days after they were last seen. With reports from visitors, at most 30 new rows are added per minute, and when more than 300 reports arrive in a minute, report collection switches itself off for an hour."
+msgstr "上限: 初期値は5,000行です。いっぱいになると、既存の行は数え続け、新しい行は、1回しか報告されておらず1日以上報告のない行とだけ入れ替わります。古いリビジョンの行は、最後に届いてから30日後に削除します。訪問者からのレポートがオンのときは、新しい行の追加は1分間に30行までです。1分間に300件を超えるレポートが届くと、レポートの収集を1時間自動で止めます。"
+
+#. Found in description list item.
+msgid "By default only logged-in administrators' browsers report: the report address carries a key that only their pages show, reports without it are dropped, and visitors receive the enforced policy without a report address."
+msgstr "既定では、ログイン中の管理者のブラウザーだけが報告します。レポートの送信先には管理者のページにだけ出るキーが付き、キーのないレポートは破棄します。訪問者には、強制中のポリシーをレポートの送信先なしで送ります。"
+
+#. Found in description paragraph.
+msgid "With reports from visitors turned on, reports are unauthenticated: anyone can send one that names any domain, counts can be inflated, the review list can be filled with names that do not exist, and collection can be made to pause. Reports never change the policy. <strong>Sekisho never allows anything by itself</strong>; a person approves every source."
+msgstr "訪問者からのレポートをオンにすると、レポートは認証なしで届きます。誰でも、どのドメインの名前でも送ることができ、件数は水増しできます。確認の一覧を存在しない名前で埋めることも、収集を一時的に止めさせることもできます。レポートがポリシーを変えることはありません。<strong>Sekisho が自動で許可することはありません</strong>。読み込み元はすべて人が承認します。"
+
+#. Found in description header.
+msgid "External services"
+msgstr "外部サービス"
+
+#. Found in description paragraph.
+msgid "None. Reports are sent by your visitors' browsers to your own site and stored in your own database. The catalog of known services ships inside the plugin. The only HTTP requests Sekisho makes are loopback requests to your own site for the self-check (the front page, and the pages you list in the settings), and only when you start it (button, WP-CLI or the Site Health screen). Sekisho contacts no other server, has no tracking and loads no external assets."
+msgstr "ありません。レポートは訪問者のブラウザーからあなたのサイトに送られ、あなたのデータベースに保存されます。既知のサービスのカタログはプラグインに同梱しています。Sekisho が行う HTTP リクエストは、セルフチェックのために自サイト (フロントページと、設定に書いたページ) へ送るループバックリクエストだけで、あなたが開始したとき (ボタン、WP-CLI、サイトヘルス画面) にだけ行います。Sekisho はほかのサーバーに接続せず、トラッキングもせず、外部のアセットも読み込みません。"
+
+#. Found in description header.
+msgid "Where it shows up"
+msgstr "表示される場所"
+
+#. Found in description list item.
+msgid "Tools &gt; Sekisho: Overview (stage, next step, readiness, self-check, pause / stop), Reports, Policy (directive editor, raw text, revisions with diff and roll back), Export (copy and download), Settings."
+msgstr "ツール → Sekisho: 概要 (段階、次の手順、準備状況、セルフチェック、一時停止 / 停止)、レポート、ポリシー (ディレクティブの編集、テキスト、差分と巻き戻しのあるリビジョン)、書き出し (コピーとダウンロード)、設定。"
+
+#. Found in description list item.
+msgid "Site Health: a test that the header is delivered as configured, and the stage in the Info tab."
+msgstr "サイトヘルス: ヘッダーが設定どおりに配信されているかのテストと、「情報」タブでの段階の表示。"
+
+#. Found in description list item.
+msgid "REST API (<code>sekisho/v1</code>): <code>status</code>, <code>sources</code>, <code>decisions</code>, <code>policy</code>, <code>revisions</code>, <code>slots</code>, <code>export</code>, <code>check</code>. All require the <code>manage_options</code> capability."
+msgstr "REST API (<code>sekisho/v1</code>): <code>status</code>、<code>sources</code>、<code>decisions</code>、<code>policy</code>、<code>revisions</code>、<code>slots</code>、<code>export</code>、<code>check</code>。すべて <code>manage_options</code> 権限が必要です。"
+
+#. Found in description list item.
+msgid "WP-CLI: <code>wp sekisho status</code>, <code>reports</code>, <code>policy get|set|diff</code>, <code>allow</code>, <code>ignore</code>, <code>fix</code>, <code>observe</code>, <code>open</code>, <code>restrict</code>, <code>new-key</code>, <code>enforce</code>, <code>rollback</code>, <code>off</code>, <code>export</code>, <code>import</code>, <code>check</code>, <code>prune</code>."
+msgstr "WP-CLI: <code>wp sekisho status</code>、<code>reports</code>、<code>policy get|set|diff</code>、<code>allow</code>、<code>ignore</code>、<code>fix</code>、<code>observe</code>、<code>open</code>、<code>restrict</code>、<code>new-key</code>、<code>enforce</code>、<code>rollback</code>、<code>off</code>、<code>export</code>、<code>import</code>、<code>check</code>、<code>prune</code>。"
+
+#. Found in description list item.
+msgid "Abilities API (read-only): <code>sekisho/get-status</code>, <code>sekisho/get-sources</code>, <code>sekisho/get-policy</code>."
+msgstr "Abilities API (読み取り専用): <code>sekisho/get-status</code>、<code>sekisho/get-sources</code>、<code>sekisho/get-policy</code>。"
+
+#. Found in description list item.
+msgid "A daily email digest of new sources and of blocks without a decision (on by default once a policy is enforced)."
+msgstr "新しい読み込み元と、判断のないブロックを知らせる毎日のメール通知 (ポリシーを強制すると、初期値でオンになります)。"
+
+#. Found in faq header.
+msgid "Does Sekisho make my site immune to XSS?"
+msgstr "Sekisho を入れれば、XSS を完全に防げますか？"
+
+#. Found in faq paragraph.
+msgid "No. With <code>'unsafe-inline'</code> in the policy, injected inline scripts are not blocked. Sekisho limits where the site loads from and sends to, and keeps a record of it."
+msgstr "いいえ。ポリシーに <code>'unsafe-inline'</code> があるため、注入されたインラインスクリプトはブロックされません。Sekisho は、サイトの読み込み元と送信先を制限し、その記録を残します。"
+
+#. Found in faq header.
+msgid "My site broke after enforcing. How do I turn it off?"
+msgstr "強制したらサイトが壊れました。どうやって止めますか？"
+
+#. Found in faq paragraph.
+msgid "The policy is never sent on admin screens, so Tools &gt; Sekisho &gt; Overview &gt; \"Stop sending\" is always reachable. You can also run <code>wp sekisho off</code>, or add <code>define( 'SEKISHO_DISABLE', true );</code> to <code>wp-config.php</code> (no headers, no report handling). In Server mode, remove the lines you pasted from the server configuration."
+msgstr "管理画面にはポリシーを送らないので、「ツール → Sekisho → 概要 → 送信を停止」にはいつでもたどり着けます。<code>wp sekisho off</code> を実行するか、<code>wp-config.php</code> に <code>define( 'SEKISHO_DISABLE', true );</code> を追加する方法もあります (ヘッダーを送らず、レポートも処理しません)。サーバーモードの場合は、サーバーの設定から貼り付けた行を削除してください。"
+
+#. Found in faq header.
+msgid "Why do I see reports for a policy I already changed?"
+msgstr "すでに変更したポリシーへのレポートが届くのはなぜですか？"
+
+#. Found in faq paragraph.
+msgid "Pages kept by a page cache or by the browser still carry the old header. Each report names the revision it was sent against, so those reports are listed separately under \"Older policies\" and do not disturb the review. Purge the page cache after a change."
+msgstr "ページキャッシュやブラウザーに残っているページには、古いヘッダーが付いたままです。レポートには対象のリビジョンが書かれているので、そうしたレポートは「以前のポリシー」に分けて表示し、確認の邪魔になりません。変更後はページキャッシュを削除してください。"
+
+#. Found in faq header.
+msgid "The reports show a source I do not recognize."
+msgstr "レポートに見覚えのない読み込み元があります。"
+
+#. Found in faq paragraph.
+msgid "It is shown as \"Unknown\". Find out what loads it (the page and the source file help) before allowing it. Reports can be forged, so never allow a source only because it was reported."
+msgstr "「不明」と表示されます。許可する前に、何が読み込んでいるのかを調べてください (ページと発生元ファイルが手がかりになります)。レポートは偽造できるので、報告されたことだけを理由に読み込み元を許可しないでください。"
+
+#. Found in faq header.
+msgid "Does it work behind a page cache or a CDN?"
+msgstr "ページキャッシュや CDN があっても動きますか？"
+
+#. Found in faq paragraph.
+msgid "Reports work. The header is only on responses that WordPress generates; the self-check tells you when cached pages lack it (list the pages to check besides the front page in the settings). Use Server mode and the Export screen for those sites."
+msgstr "レポートは動きます。ヘッダーが付くのは WordPress が生成した応答だけです。キャッシュされたページに付いていない場合は、セルフチェックが知らせます (フロントページ以外に確認するページは、設定で指定します)。そのようなサイトでは、サーバーモードと「書き出し」画面を使ってください。"
+
+#. Found in faq header.
+msgid "Does it work on multisite?"
+msgstr "マルチサイトで動きますか？"
+
+#. Found in faq paragraph.
+msgid "Yes, per site: each site has its own policy, reports and table. The screens need <code>manage_options</code> on that site."
+msgstr "はい、サイトごとに動きます。各サイトが自分のポリシー、レポート、テーブルを持ちます。画面を使うには、そのサイトでの <code>manage_options</code> 権限が必要です。"
+
+#. Found in faq header.
+msgid "What happens on uninstall?"
+msgstr "アンインストールするとどうなりますか？"
+
+#. Found in faq paragraph.
+msgid "The report table and all of Sekisho's options are deleted. A header you exported to the server configuration is not removed: delete those lines yourself."
+msgstr "レポート用のテーブルと、Sekisho のオプションをすべて削除します。サーバーの設定に書き出したヘッダーは削除されません。その行は自分で削除してください。"
+
+#. Found in faq header.
+msgid "Can I change the policy for one template?"
+msgstr "特定のテンプレートだけポリシーを変えられますか？"
+
+#. Found in faq paragraph.
+msgid "Use the <code>sekisho_policy</code> filter (the policy for this request and slot) or <code>sekisho_send_headers</code> (whether to send headers on this request). Other filters: <code>sekisho_catalog</code> (known services) and <code>sekisho_row_limit</code>."
+msgstr "<code>sekisho_policy</code> フィルター (このリクエストとスロットのポリシー) か、<code>sekisho_send_headers</code> (このリクエストでヘッダーを送るかどうか) を使ってください。ほかのフィルター: <code>sekisho_catalog</code> (既知のサービス)、<code>sekisho_row_limit</code>。"
+
+#. Found in description header.
+msgid "Privacy"
+msgstr "プライバシー"
+
+#. Found in description paragraph.
+msgid "Sekisho adds a suggested paragraph to the privacy policy guide. It stores no personal data, so there is nothing to export or erase."
+msgstr "Sekisho は、プライバシーポリシーガイドに文例の段落を追加します。個人データは保存しないので、エクスポートや消去の対象はありません。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "First version."
+msgstr "最初のバージョン。"

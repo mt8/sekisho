@@ -1,0 +1,147 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-unit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '7.4', '8.2', '8.3', '8.4', '8.5' ]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer
+      - run: composer install --no-interaction --no-progress
+      - name: PHPCS
+        run: composer run lint
+      - name: PHP syntax
+        run: find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l > /dev/null
+      - name: Unit tests
+        run: composer run test
+
+  wp-versions:
+    name: Resolve WordPress versions
+    runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.resolve.outputs.versions }}
+    steps:
+      - name: Fetch WordPress versions from api.wordpress.org
+        id: resolve
+        # The latest minor of the newest three major versions, plus the newest Beta / RC if there is one.
+        # Majors older than 7.0 (the minimum, "Requires at least") are left out.
+        run: |
+          API=https://api.wordpress.org/core/version-check/1.7/
+          STABLE=$(curl -fsSL --retry 3 "$API" | jq -c '
+            [.offers[].version] | unique
+            | map({v: ., major: (split(".")[0:2] | join("."))})
+            | map(select((.major | split(".") | map(tonumber)) >= [7, 0]))
+            | group_by(.major)
+            | map(max_by(.v | split(".") | map(tonumber)))
+            | sort_by(.major | split(".") | map(tonumber)) | reverse
+            | .[0:3] | map(.v)')
+          COUNT=$(echo "$STABLE" | jq 'length' 2>/dev/null || true)
+          if [ -z "$COUNT" ] || [ "$COUNT" = "0" ]; then
+            echo "::error::Failed to resolve WordPress versions: ${STABLE}"
+            exit 1
+          fi
+          LATEST_MAJOR=$(echo "$STABLE" | jq -r '.[0] | split(".")[0:2] | join(".")')
+          PRE=$(curl -fsSL --retry 3 "${API}?channel=beta" | jq -r --arg latest "$LATEST_MAJOR" '
+            [.offers[] | select(.response == "development") | .version
+              | select(test("^[0-9]+\\.[0-9]+-(beta|RC)[0-9]+$"))
+              | select((split("-")[0] | split(".") | map(tonumber)) > ($latest | split(".") | map(tonumber)))]
+            | first // empty' || true)
+          if [ -n "$PRE" ]; then
+            VERSIONS=$(echo "$STABLE" | jq -c --arg pre "$PRE" '[$pre] + .')
+          else
+            VERSIONS="$STABLE"
+          fi
+          echo "WordPress versions: ${VERSIONS}"
+          echo "versions=${VERSIONS}" >> "$GITHUB_OUTPUT"
+
+  integration:
+    name: "Integration (WP ${{ matrix.wp }} / PHP ${{ matrix.php }}${{ matrix.multisite && ' / multisite' || '' }})"
+    needs: wp-versions
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ contains(matrix.wp, '-') }}
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports: [ '3306:3306' ]
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
+    strategy:
+      fail-fast: false
+      matrix:
+        wp: ${{ fromJSON(needs.wp-versions.outputs.versions) }}
+        php: [ '7.4', '8.3', '8.5' ]
+        multisite: [ false ]
+        include:
+          - wp: latest
+            php: '8.3'
+            multisite: true
+    env:
+      WP_TESTS_DIR: /tmp/wordpress-tests-lib
+      WP_MULTISITE: ${{ matrix.multisite && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer
+          extensions: mysqli
+      - run: sudo apt-get update && sudo apt-get install -y subversion
+      - run: composer install --no-interaction --no-progress
+      - run: bash bin/install-wp-tests.sh wordpress_test root root 127.0.0.1 ${{ matrix.wp }} true
+      - run: mysql -h 127.0.0.1 -uroot -proot -e 'CREATE DATABASE IF NOT EXISTS wordpress_test'
+      - run: vendor/bin/phpunit --testsuite integration --bootstrap tests/phpunit/bootstrap.php
+
+  plugin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          slug: 'sekisho'
+          # The catalog and the validator list hosts of known services as data; nothing is loaded from them.
+          ignore-codes: 'PluginCheck.CodeAnalysis.Offloading.OffloadedContent'
+          exclude-directories: 'vendor,tests,node_modules,bin,docs,.github,.husky,.wordpress-org'
+          exclude-files: 'README.md,composer.json,composer.lock,package.json,package-lock.json,playwright.config.ts,phpcs.xml.dist,phpunit.xml.dist,.wp-env.json,.distignore,.gitignore,debug.log'
+
+  e2e:
+    name: E2E tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+      - run: npm ci
+      - run: composer install --no-interaction --no-progress
+      - run: npx playwright install chromium --with-deps
+      - run: touch debug.log
+      - name: Start wp-env
+        run: npx wp-env start
+      - name: Run E2E tests
+        run: npx playwright test
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
